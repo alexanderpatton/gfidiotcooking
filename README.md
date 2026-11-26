@@ -4,6 +4,11 @@ A free, beginner-friendly recipe app with **1,252 gluten-free, mild (no spicy he
 
 It's a single static web page: no account, no server, no tracking.
 
+## Features added later
+
+- **Budget** filter ($, $$, $$$) with a rough cost per serving and an estimated grocery total for the meal plan (prices are rough Edmonton estimates in tools/cost.py).
+- **My kitchen**: pick your air fryer (Ninja DualZone, Ninja Foodi, Instant Vortex, T-fal, single-basket, air fryer oven) and blender (Magic Bullet, NutriBullet, Ninja, countertop, hand blender); instructions adapt.
+
 ## Features
 
 - **Search and filters**: meal, total time, difficulty (Easy / Medium / Challenge), appliance, air fryer button, and tags.

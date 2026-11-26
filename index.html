@@ -33,6 +33,9 @@ header.top{background:var(--gold);color:#1c1915;padding-block:22px 0}
 .cfor{display:flex;align-items:center;gap:6px;background:#1c1915;color:#fff;border-radius:999px;padding:4px 6px 4px 14px;font-size:15px}
 .cfor b{font-family:var(--disp);font-size:18px;min-width:3.2ch;text-align:center;color:var(--gold);white-space:nowrap}
 .cfor button{width:36px;height:36px;border-radius:50%;border:0;background:var(--gold);color:#1c1915;font-weight:800;font-size:20px;line-height:1}
+.kbtn{border:0;background:#fff;color:#1c1915;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;min-height:40px;white-space:nowrap}
+.kpanel{padding-top:14px}.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;background:var(--goldd);border-radius:16px;padding:14px}
+.kgrid label{display:flex;flex-direction:column;gap:6px}.kgrid select{font-size:16px;min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;background:var(--card);color:var(--ink)}.kgrid small{color:var(--soft);font-size:14px}
 .searchrow{display:flex;gap:10px;margin-top:18px}
 .search{flex:1;display:flex;align-items:center;background:#fff;border:3px solid #1c1915;border-radius:14px;padding:0 14px;min-height:56px}
 .search svg{flex:none}
@@ -65,6 +68,7 @@ main{padding-block:20px 60px}
 .pbtn{background:var(--char);color:#fff;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;white-space:nowrap;border-bottom:3px solid #111}
 .pbtn.lit{box-shadow:inset 0 0 0 2px var(--gold)}
 .pbtn.app{background:var(--red);border-bottom-color:#7a1712}
+.price{font-family:var(--disp);font-weight:800;color:var(--ok);letter-spacing:.04em;white-space:nowrap}
 .lvl{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:8px;background:var(--goldd)}.l-Medium{background:color-mix(in srgb,var(--gold) 45%,transparent)}.l-Challenge{background:var(--red);color:#fff}
 .tag{border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;font-size:13px;white-space:nowrap;color:var(--soft)}
 .tag.new{color:var(--red)}
@@ -92,6 +96,7 @@ main{padding-block:20px 60px}
 .week{display:grid;gap:8px;min-width:min-content}.dh{font-family:var(--disp);font-weight:800;text-align:center;background:var(--char);color:#fff;border-radius:10px;padding:6px}.sh{font-family:var(--disp);font-weight:600;align-self:center}
 .slot{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-height:96px}.slot a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}.slot a span{color:var(--soft)}.slot small{color:var(--soft);font-size:13px}.slot.locked{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
 .empty-slot{border-style:dashed;align-items:center;justify-content:center}.sbtn{display:flex;gap:4px;margin-top:auto}.sbtn button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;min-width:36px;min-height:32px;font-size:14px;color:var(--ink)}
+.total{font-size:18px;margin:4px 0 12px}.total b{font-family:var(--disp);color:var(--ok)}.total small{color:var(--soft);font-size:14px}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .sidebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;padding:12px 14px;border:2px dashed var(--line);border-radius:14px}.sidebox label{display:flex;flex-direction:column}.sidebox small{color:var(--soft);font-size:14px}
 #addside{font-size:16px;min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink);max-width:100%}
@@ -100,6 +105,7 @@ main{padding-block:20px 60px}
 .panel div{border-left:3px solid var(--gold);padding-left:12px}
 .panel small{display:block;color:#c9c4ba;font-size:13px}
 .panel b{font-family:var(--disp);font-size:22px}
+.panel small+b+small{margin-top:2px}
 .panel .wide{grid-column:span 2}
 .spec{grid-column:1/-1;border:0!important;padding:0!important;font-size:15px;color:#e8e3d8}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
@@ -132,7 +138,7 @@ function setIt(s){
   const b=(s.slice(Math.max(0,m.index-12),m.index).match(/Basket (\d)/i)||[])[1];
   out.push(`<div class="setit" aria-label="How to set it"><span>${b?'Basket '+b+':':'Set it:'}</span><span class="pbtn">${m[1]}</span><span class="arrow">→</span><span class="pbtn lit">${temp}°F</span><span class="arrow">→</span><span class="pbtn lit">${m[3]} ${/h/.test(m[4])?'hr':'min'}</span>${b?'':'<span class="arrow">→</span><span class="pbtn">Start</span>'}</div>`);
  }
- if(out.length>1&&/SYNC/.test(s))out.push('<div class="setit"><span>Then:</span><span class="pbtn">SYNC</span><span class="arrow">→</span><span class="pbtn">Start</span></div>');
+ const _F=getF();if(out.length>1&&_F.dual&&(/SYNC/.test(s)||s.includes(_F.sync)))out.push(`<div class="setit"><span>Then:</span><span class="pbtn">${esc(_F.id.startsWith('ninja')||_F.id==='instant-dual'?_F.sync:'Sync')}</span><span class="arrow">→</span><span class="pbtn">Start</span></div>`);
  return out.join('');
 }
 /* cook mode */
@@ -188,6 +194,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0 0 6px;color:var(--soft);font-size:15p
     <h1>Gluten Free Cooking For Idiots</h1>
    </div>
    <div class="forbox"><span class="count" id="count">Loading…</span>
+    <button class="kbtn" id="kbtn" aria-expanded="false">My kitchen</button>
     <div class="cfor" role="group" aria-label="Cooking for"><span>Cooking for</span><button id="cfminus" aria-label="Fewer people">−</button><b id="cfv">1</b><button id="cfplus" aria-label="More people">+</button></div></div>
   </div>
   <div class="searchrow">
@@ -206,6 +213,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0 0 6px;color:var(--soft);font-size:15p
   </nav>
  </div>
 </header>
+<div class="wrap kpanel" id="kpanel" hidden></div>
 <main class="wrap" id="main"></main>
 
 <div class="cook" id="cook" hidden role="dialog" aria-modal="true" aria-labelledby="cname">
@@ -219,6 +227,7 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0 0 6px;color:var(--soft);font-size:15p
  <div class="basics">
   <section>
    <h3>Your 6 buttons</h3>
+   <p class="note" style="margin:0 0 6px">Written for the Ninja DualZone. Other air fryers: pick yours under <b>My kitchen</b> at the top, and use Air Fry for any button yours doesn't have.</p>
    <table><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody>
     <tr><td><span class="pbtn">Air Fry</span></td><td>Crispy outside, fast. Wings, fingers, nuggets, fries, bacon, toast.</td></tr>
     <tr><td><span class="pbtn">Max Crisp</span></td><td>Hottest setting (450°F). Frozen fries, frozen GF nuggets, tater tots.</td></tr>
@@ -275,6 +284,12 @@ dl.gl dt{font-weight:700}dl.gl dd{margin:0 0 6px;color:var(--soft);font-size:15p
     <tr><td><b>White smoke</b></td><td>Pour off grease halfway; add 2 tbsp water under the crisper plate.</td></tr>
     <tr><td><b>Food flies around</b></td><td>Pin light things with toothpicks or a small trivet.</td></tr>
    </tbody></table>
+  </section>
+  <section>
+   <h3>About the $ signs</h3>
+   <p style="margin:0 0 8px">Each recipe has a rough cost per serving, based on typical Canadian grocery prices for its main ingredients:</p>
+   <table><tbody><tr><td><b class="price">$</b></td><td>Budget: under about $3.50 a serving</td></tr><tr><td><b class="price">$$</b></td><td>Moderate: about $3.50–7.50</td></tr><tr><td><b class="price">$$$</b></td><td>Splurge: over about $7.50 (usually steak or premium cuts)</td></tr></tbody></table>
+   <p class="note" style="margin:8px 0 0">Estimates only. Sales, store brands and what's already in your pantry change the real cost. Gluten-free specialty items (buns, bread, pasta, frozen GF products) cost more than regular, and that's included.</p>
   </section>
   <section>
    <h3>Pressure cooker basics</h3>
@@ -546,12 +561,52 @@ for(const r of RECIPES){
 const CHAPTERS=['Full DualZone meals','Breakfast','Lunch','Dinner','Chinese takeout at home','Ready-made GF (frozen)','Drinks and smoothies','Sides and veggies','Snacks','Desserts','Sauces, dips and seasoning blends'];
 const CHS={'Drinks and smoothies':'Drinks','Full DualZone meals':'Full meals','Ready-made GF (frozen)':'Ready-made','Sides and veggies':'Sides','Sauces, dips and seasoning blends':'Sauces','Chinese takeout at home':'Chinese takeout'};
 const LEVELS=['Easy','Medium','Challenge'];
+const FRYERS=[
+ {id:'ninja-dz801',name:'Ninja DualZone 7.6 L (DZ801C)',short:'Ninja DualZone',dual:true,sync:'SYNC',match:'MATCH',max:true,f:1,note:'Two 3.8 L baskets. This app is written for this model, so nothing changes.'},
+ {id:'ninja-dz201',name:'Ninja Foodi 6-in-1 DualZone 8 qt (DZ201)',short:'Ninja Foodi DualZone',dual:true,sync:'Smart Finish',match:'Match Cook',max:true,f:1,note:'Two 4 qt baskets. SYNC is called Smart Finish and MATCH is called Match Cook.'},
+ {id:'ninja-dz401',name:'Ninja Foodi DualZone 10 qt (DZ401)',short:'Ninja DualZone 10 qt',dual:true,sync:'Smart Finish',match:'Match Cook',max:true,f:1.25,note:'Two 5 qt baskets, so a bit more fits per round.'},
+ {id:'instant-dual',name:'Instant Vortex Plus dual basket',short:'Instant Vortex dual',dual:true,sync:'SyncFinish',match:'SyncCook',max:false,f:1.1,note:'Two baskets. SYNC is called SyncFinish and MATCH is called SyncCook. No Max Crisp: use Air Fry at 400°F.'},
+ {id:'tfal-dual',name:'T-fal Easy Fry Dual XXL',short:'T-fal Dual',dual:true,sync:'the sync (finish together) button',match:'the same settings on both drawers',max:false,f:1,uneven:true,note:'Two drawers of different sizes: put the bigger food in the larger drawer. Check your manual for the exact name of the sync button.'},
+ {id:'dual-other',name:'Other two-basket air fryer',short:'Two-basket air fryer',dual:true,sync:'the sync / finish-together button',match:'the same settings in both baskets',max:false,f:1,note:'Use your fryer\'s finish-together feature, or start the longer-cooking basket first.'},
+ {id:'single-small',name:'Single-basket air fryer, small (2–4 qt)',short:'Single-basket (small)',dual:false,max:false,f:1,note:'One basket: two-basket meals become "cook one, then the other", and big batches cook in rounds.'},
+ {id:'single-large',name:'Single-basket air fryer, large (5–7 qt)',short:'Single-basket (large)',dual:false,max:false,f:1.5,note:'One big basket: more fits per round, but two-basket meals cook one item after the other.'},
+ {id:'oven-style',name:'Air fryer oven (racks or tray)',short:'Air fryer oven',dual:false,max:false,f:1.75,tray:true,note:'Use the air fry tray or rack instead of a basket. Rotate the tray halfway instead of shaking.'}];
+const BLENDERS=[
+ {id:'magic-bullet',name:'Magic Bullet (250 W)',short:'Magic Bullet',tall:'tall cup',small:'short cup',how:'Twist the cross blade on tight, flip it onto the base and press down to blend',done:'Twist off the blade, put on a lid or sip ring, and enjoy',note:'This app is written for this model.'},
+ {id:'nutribullet',name:'NutriBullet (600–900 W)',short:'NutriBullet',tall:'tall cup (24 or 32 oz)',small:'short cup',how:'Twist the extractor blade on tight, set it on the base and press down (or twist) to blend',done:'Twist off the blade and add a lid, or pour into a glass',note:'More power than a Magic Bullet: smoother with frozen fruit and nuts.'},
+ {id:'ninja-personal',name:'Ninja personal blender (Nutri Ninja / Fit)',short:'Ninja blender',tall:'large cup',small:'small cup',how:'Twist the blade assembly on, set the cup on the base and press down to blend',done:'Twist off the blade and add the spout lid, or pour into a glass',note:'Strong motor: crushes ice easily.'},
+ {id:'full-size',name:'Full-size countertop blender',short:'Blender',tall:'blender jar',small:'blender jar',how:'Put the lid on firmly and blend on medium, then high',done:'Pour into a glass',note:'Great for double batches. Still never blend hot liquids with the lid sealed tight.'},
+ {id:'immersion',name:'Hand (immersion) blender',short:'Hand blender',tall:'tall jar or the blender beaker',small:'tall narrow jar',how:'Put the blender stick all the way to the bottom, then blend, moving it slowly up and down',done:'Pour into a glass',note:'Works for smoothies, dips and soups (you can blend soup right in the pot once it is off the heat).'}];
+const getF=()=>FRYERS.find(x=>x.id===S.fryer)||FRYERS[0],getB=()=>BLENDERS.find(x=>x.id===S.blender)||BLENDERS[0];
+function modelText(s,r){
+ const F=getF(),Bl=getB();
+ if(r&&(r.appl==='Magic Bullet'||(r.appls||[]).includes('Magic Bullet'))&&Bl.id!=='magic-bullet'){
+  s=s.replace(/Twist the cross blade on tight, flip it onto the base and press down to blend/g,Bl.how).replace(/Twist off the blade, put on a lid or sip ring, and enjoy/g,Bl.done)
+   .replace(/\btall cup\b/g,Bl.tall).replace(/\bshort cup\b/g,Bl.small).replace(/Magic Bullet/g,Bl.short).replace(/the 250 W motor/g,'the motor');
+ }
+ if(!r||r.appl==='Air fryer'||/Air Fry|Max Crisp/.test(s)){
+  if(!F.max)s=s.replace(/Press Max Crisp, set (\d+) minutes, press Start/g,'Air Fry at 400°F for $1 minutes').replace(/Max Crisp, (\d+) minutes/g,'Air Fry at 400°F for $1 minutes').replace(/Max Crisp/g,'Air Fry 400°F');
+  if(F.dual&&F.id!=='ninja-dz801'){s=s.replace(/\bPress SYNC\b/g,'Use '+F.sync).replace(/\bSYNC\b/g,F.sync).replace(/\bpress MATCH\b/g,'use '+F.match).replace(/\bPress MATCH\b/g,'Use '+F.match).replace(/\bMATCH\b/g,F.match)}
+  if(!F.dual){
+   s=s.replace(/Basket 1: ([^.]+)\. Basket 2: ([^.]+)\. Press SYNC, then Start\./g,'One basket, so cook in two goes. First go (the second food): $2. Move it to a plate under foil. Second go (the first food): $1. Put the first batch back in with it for the last 2 minutes to re-warm.')
+    .replace(/Basket 1: ([^.]+)\. Basket 2: ([^.]+)\./g,'Cook in two goes. First go (the second food): $2. Second go (the first food): $1.')
+    .replace(/Put the ([^.]+?) in basket 1 and the ([^.]+?) in basket 2/g,'Get the $1 (the first food) and the $2 (the second food) ready; they cook one after the other')
+    .replace(/(Main|[A-Za-z ]+) in basket 1, ([^.]+?) in basket 2\./g,'Prep both; they cook one after the other.')
+    .replace(/Shake both baskets/g,'Shake the basket').replace(/(Split between|in|across) both baskets/gi,'in the basket (in rounds if it doesn\'t fit in one layer)').replace(/[;,]?\s*(and )?press MATCH\.?/gi,'.').replace(/\s*Press MATCH\.?/g,'')
+    .replace(/(\d+) per basket/g,'$1 at a time').replace(/One per basket/g,'One at a time if they don\'t both fit').replace(/basket 2/g,'the basket').replace(/basket 1/g,'the basket').replace(/\.\./g,'.');
+   if(F.tray)s=s.replace(/Shake the basket/g,'Rotate the tray').replace(/shake the basket/g,'rotate the tray').replace(/Shake/g,'Rotate the tray and stir').replace(/the basket/g,'the tray');
+  }
+ }
+ return s;
+}
+const PRICES=[['$','$ Budget (under $3.50 a serving)'],['$$','$$ Moderate ($3.50–7.50)'],['$$$','$$$ Splurge (over $7.50)']];
+const money=n=>n<1?'under $1':'about $'+(Math.round(n*2)/2).toFixed(n<10?2:0).replace(/\.00$/,'').replace(/\.50$/,'.50');
 const APPS=['Air fryer','Microwave','Magic Bullet','Oven','Stove','Pressure cooker'];const ARANK=a=>{const i=APPS.indexOf(a);return i<0?3.5:i};
 const TIMES=[['any','Any time'],[15,'15 min or less'],[30,'30 min or less'],[60,'1 hour or less'],[999,'Over 1 hour']];
 const BTNS=['Air Fry','Max Crisp','Roast','Bake','Reheat','Dehydrate'];
 const TAGS=['DualZone meal','Try something new','Freezer-friendly','Café-inspired'];
 
-const S={app:null,side:{},view:'browse',q:'',ch:null,time:'any',btn:null,tag:null,lvl:null,limit:48,cfor:store.get('gf-for',1),sv:{},have:new Set(store.get('gf-have',[])),fav:new Set(store.get('gf-fav',[])),pick:null};
+const S={fryer:store.get('gf-fryer','ninja-dz801'),blender:store.get('gf-blender','magic-bullet'),kitchen:false,price:null,app:null,side:{},view:'browse',q:'',ch:null,time:'any',btn:null,tag:null,lvl:null,limit:48,cfor:store.get('gf-for',1),sv:{},have:new Set(store.get('gf-have',[])),fav:new Set(store.get('gf-fav',[])),pick:null};
 const fmt=m=>m>=60?(m%60?`${Math.floor(m/60)} hr ${m%60} min`:`${m/60} hr`):`${m} min`;
 
 function filtered(){
@@ -564,13 +619,15 @@ function filtered(){
   if(S.tag&&!r.tags.includes(S.tag))return false;
   if(S.lvl&&r.level!==S.lvl)return false;
   if(S.app&&!(r.appls||[r.appl]).includes(S.app))return false;
+  if(S.price&&r.price!==S.price)return false;
   return true;
  }).sort((a,b)=>ARANK(a.appl)-ARANK(b.appl));
 }
 const chip=(label,on,attrs)=>`<button class="chip" aria-pressed="${on}" ${attrs}>${esc(label)}</button>`;
 function filterBar(){
- return `<details class="fwrap" ${S.fopen??(innerWidth>700)?'open':''}><summary>Filters${(S.ch||S.time!=='any'||S.btn||S.tag||S.lvl||S.app)?' (on)':''}</summary><div class="filters">
+ return `<details class="fwrap" ${S.fopen??(innerWidth>700)?'open':''}><summary>Filters${(S.ch||S.time!=='any'||S.btn||S.tag||S.lvl||S.app||S.price)?' (on)':''}</summary><div class="filters">
  <div class="frow"><span class="flab">Appliance</span>${chip('Any (air fryer first)',!S.app,'data-f="app" data-v=""')}${APPS.map(b=>chip(b,S.app===b,`data-f="app" data-v="${b}"`)).join('')}</div>
+ <div class="frow"><span class="flab">Budget</span>${chip('Any',!S.price,'data-f="price" data-v=""')}${PRICES.map(([v,l])=>chip(l,S.price===v,`data-f="price" data-v="${v}"`)).join('')}</div>
  <div class="frow"><span class="flab">Meal</span>${chip('All',!S.ch,'data-f="ch" data-v=""')}${CHAPTERS.map(c=>chip(CHS[c]||c,S.ch===c,`data-f="ch" data-v="${esc(c)}"`)).join('')}</div>
  <div class="frow"><span class="flab">Total time</span>${TIMES.map(([v,l])=>chip(l,String(S.time)===String(v),`data-f="time" data-v="${v}"`)).join('')}</div>
  <div class="frow"><span class="flab">Fryer button</span>${chip('Any',!S.btn,'data-f="btn" data-v=""')}${BTNS.map(b=>chip(b,S.btn===b,`data-f="btn" data-v="${b}"`)).join('')}</div>
@@ -582,13 +639,13 @@ function card(r,extra=''){
  return `<a class="card" href="#${r.id}">
   <div class="meta"><span>${esc(CHS[r.chapter]||r.chapter)}</span>${r.tags.filter(x=>TAGS.includes(x)).map(t=>`<span class="tag ${t==='Try something new'?'new':''}">${esc(t)}</span>`).join('')}${S.fav.has(r.id)?'<span aria-label="Favourite">★</span>':''}</div>
   <h3>${esc(r.short)}</h3>
-  <div class="meta"><span class="time">${fmt(r.total)}</span><span>· ${r.prep} prep + ${fmt(r.cook)} cook</span></div>
+  <div class="meta"><span class="price" title="Rough cost per serving">${r.price}</span><span class="time">${fmt(r.total)}</span><span>· ${r.prep} prep + ${fmt(r.cook)} cook</span></div>
   ${extra}
   <div class="btns">${r.appl!=='Air fryer'?`<span class="pbtn app">${esc(r.appl)}</span>`:''}${(r.appl==='Air fryer'?r.buttons:[]).map(b=>`<span class="pbtn">${esc(b)}</span>`).join('')}<span class="lvl l-${r.level}">${r.level}</span></div>
  </a>`;
 }
 function results(list,title){
- const any=S.q||S.ch||S.time!=='any'||S.btn||S.tag||S.lvl||S.app;
+ const any=S.q||S.ch||S.time!=='any'||S.btn||S.tag||S.lvl||S.app||S.price;
  return `<div class="resbar"><strong>${esc(title||(list.length+' recipe'+(list.length===1?'':'s')))}</strong>${any?'<button class="linkbtn" data-act="clear">Clear search and filters</button>':''}</div>
  ${list.length?`<div class="grid">${list.slice(0,S.limit).map(r=>card(r)).join('')}</div>${list.length>S.limit?`<div style="text-align:center;margin-top:18px"><button class="sec" data-act="more">Show more (${list.length-S.limit} left)</button></div>`:''}`:`<div class="empty">No recipes match that yet. Try fewer words, or clear a filter.</div>`}`;
 }
@@ -616,7 +673,7 @@ function vRandom(){
 /* ---------- meal planner ---------- */
 const SLOTS=[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['snack','Snack']];
 const DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const P0={days:7,start:null,items:{},lock:{},opt:{meals:['breakfast','lunch','dinner'],maxTime:60,level:'Medium',air:true,sides:true,pantry:false,newish:true,leftovers:true}};
+const P0={days:7,start:null,items:{},lock:{},opt:{budget:'any',meals:['breakfast','lunch','dinner'],maxTime:60,level:'Medium',air:true,sides:true,pantry:false,newish:true,leftovers:true}};
 let PLAN=Object.assign(JSON.parse(JSON.stringify(P0)),store.get('gf-plan',{}));PLAN.opt=Object.assign({},P0.opt,PLAN.opt||{});
 const savePlan=()=>store.set('gf-plan',PLAN);
 function dayLabel(i){const d=new Date(PLAN.start||Date.now());d.setDate(d.getDate()+i);return DAYN[d.getDay()]+' '+d.getDate()}
@@ -629,6 +686,7 @@ function pool(slot){
   if(o.maxTime&&r.total>o.maxTime&&!(slot==='dinner'&&r.appl==='Pressure cooker'&&!o.air))return false;
   if(o.level==='Easy'&&r.level!=='Easy')return false;if(o.level==='Medium'&&r.level==='Challenge')return false;
   if(!o.newish&&r.tags.includes('Try something new'))return false;
+  if(o.budget==='$'&&r.price!=='$')return false;if(o.budget==='$$'&&r.price==='$$$')return false;
   return true});
  const by={breakfast:r=>r.chapter==='Breakfast'&&!/seasoning|jam/i.test(r.name),
   lunch:r=>['Lunch','Ready-made GF (frozen)'].includes(r.chapter)||(r.chapter==='Chinese takeout at home'&&r.total<=30),
@@ -664,7 +722,7 @@ function addPicker(r,v){
 function planShopping(){
  const groups=[];
  for(let d=0;d<PLAN.days;d++)for(const [slot,lab] of SLOTS){const it=PLAN.items[d+'-'+slot];if(!it||it.left)continue;const r=RECIPES.find(x=>x.id===it.id);if(!r)continue;const v=viewWith(r,it.sv,it.side);
-  groups.push({title:`${dayLabel(d)} ${lab}: ${r.short}${v.side?' + '+v.side.short:''}`,ing:[...v.ing,...(v.sideIng||[])]})}
+  const sv=r.yield==='serves'?v.tg:1;const sd=v.side;groups.push({title:`${dayLabel(d)} ${lab}: ${r.short}${v.side?' + '+v.side.short:''}`,ing:[...v.ing,...(v.sideIng||[])],cost:(r.cpp||0)*sv+(sd?(sd.cpp||0)*sv:0)})}
  return groups;
 }
 function vPlan(){
@@ -682,6 +740,7 @@ function vPlan(){
   <div class="genrow"><span class="flab">Days</span>${[3,5,7].map(n=>chip(n+' days',PLAN.days===n,`data-pdays="${n}"`)).join('')}</div>
   <div class="genrow"><span class="flab">Meals</span>${SLOTS.map(([k,l])=>chip(l,o.meals.includes(k),`data-pmeal="${k}"`)).join('')}</div>
   <div class="genrow"><span class="flab">Max time</span>${[[30,'30 min'],[45,'45 min'],[60,'1 hour'],[0,'Any']].map(([v,l])=>chip(l,o.maxTime===v,`data-ptime="${v}"`)).join('')}</div>
+  <div class="genrow"><span class="flab">Budget</span>${[['any','Any'],['$','$ Budget only'],['$$','Up to $$']].map(([v,l])=>chip(l,o.budget===v,`data-pbudget="${v}"`)).join('')}</div>
   <div class="genrow"><span class="flab">Difficulty</span>${[['Easy','Easy only'],['Medium','Up to Medium'],['Any','Anything']].map(([v,l])=>chip(l,o.level===v,`data-plevel="${v}"`)).join('')}</div>
   <div class="genrow">${chk('air','Air fryer meals only (plus quick microwave/Magic Bullet)')}${chk('sides','Add a side to dinners')}${chk('leftovers','Turn big dinners into next-day lunch')}${chk('newish','Include "Try something new"')}${chk('pantry','Favour what I have'+(S.have.size?'':' (set it in What I have)'))}</div>
   <div class="genrow"><button class="big" data-act="pgen">${filled?'Regenerate unlocked meals':'Generate my meal plan'}</button>${filled?'<button class="sec" data-act="pclear">Clear plan</button>':''}</div>
@@ -692,7 +751,7 @@ function vPlan(){
   ${SLOTS.filter(([k])=>o.meals.includes(k)||Array.from({length:PLAN.days},(_,d)=>PLAN.items[d+'-'+k]).some(Boolean)).map(([k,l])=>`<div class="sh">${l}</div>${Array.from({length:PLAN.days},(_,d)=>cell(d,k)).join('')}`).join('')}
  </div></div>
  <h3 style="margin:26px 0 6px;font-size:24px">Shopping list for this plan</h3>
- ${G.length?`<p class="note">Grouped by meal so you know what each item is for. Check off what you already have.</p><div class="actions" style="margin-top:0"><button class="sec" data-act="pcopy">Copy the whole list</button></div>
+ ${G.length?`<p class="note">Grouped by meal so you know what each item is for. Check off what you already have.</p><p class="total">Estimated groceries for this plan: <b>${money(G.reduce((s,g)=>s+g.cost,0))}</b> <small>(rough; ingredients you already own and pantry staples will lower it)</small></p><div class="actions" style="margin-top:0"><button class="sec" data-act="pcopy">Copy the whole list</button></div>
  <div class="shop">${G.map((g,gi)=>`<div class="box"><h3 style="font-size:17px">${esc(g.title)}</h3><ul class="check">${g.ing.map((x,i)=>`<li><label><input type="checkbox" id="sh-${gi}-${i}"><span>${esc(x)}</span></label></li>`).join('')}</ul></div>`).join('')}</div>`:'<div class="empty">Generate a plan or add recipes to see your shopping list.</div>'}`;
 }
 function vFav(){const l=RECIPES.filter(r=>S.fav.has(r.id));return l.length?results(l,`${l.length} favourite${l.length===1?'':'s'}`):'<div class="empty">Tap the ☆ on any recipe to save it here.</div>'}
@@ -703,15 +762,27 @@ const PCMAX=r=>Math.ceil(r.base*1.5);
 function target(r){
  if(r.appl==='Pressure cooker'){const v=S.sv[r.id]??r.base;return r.yield==='serves'?Math.max(r.base,Math.min(PCMAX(r),v)):r.base*Math.max(1,Math.min(1.5,S.sv[r.id]??1))}
  return r.yield==='serves'?(S.sv[r.id]??S.cfor):r.base*(S.sv[r.id]??1)}
+function fit(r,p,tg){
+ if(r.appl!=='Air fryer'||r.buttons[0]==='No cooking')return p;
+ const F=getF();const sync=r.steps.some(s=>/SYNC/.test(s));
+ let cap;
+ if(F.dual)cap=(r.both||sync?r.base:r.base*2)*F.f;
+ else cap=((r.both||sync)?r.base/2:r.base)*F.f*(sync?1:1);
+ const rounds=Math.max(1,Math.ceil(tg/cap-1e-9));
+ const one=F.dual?(!sync&&r.both&&tg<=r.base/2*F.f):(!sync&&rounds===1);
+ return {...p,rounds,one};
+}
 function view(r){
- const tg=target(r),p=plan(r,tg);
+ const tg=target(r),p=fit(r,plan(r,tg),tg);
  const cookStep=s=>/(Air Fry|Max Crisp|Roast|Bake|Dehydrate|Reheat)\b[^.]*\d+\s*(minutes|min|hours)/.test(s);
  let steps=r.steps.map(s=>adaptStep(scale(s,p.f,'step'),p));
  const yl=r.yield==='serves'?`Serves ${tg}`:(r.yield==='batch'?`${nice(tg)} batch${tg>1?'es':''}`:`Makes ${nice(tg)}`);
- return {tg,p,yl,ing:r.ing.map(i=>scale(i,p.f,'ing')),steps,notes:r.notes.map(n=>scale(n,p.f,'step')),
-  spec:r.spec.replace(/(Serves|Makes) \d+/,yl),prep:Math.round(r.prep*(p.f>1?1+.35*(p.f-1):1)),cook:r.cook*p.rounds,tools:r.tools};
+ steps=steps.map(s=>modelText(s,r));
+ return {tg,p,yl,ing:r.ing.map(i=>scale(i,p.f,'ing')),steps,notes:r.notes.map(n=>modelText(scale(n,p.f,'step'),r)),
+  spec:modelText(r.spec.replace(/(Serves|Makes) \d+/,yl),r),prep:Math.round(r.prep*(p.f>1?1+.35*(p.f-1):1)),cook:r.cook*p.rounds,tools:r.tools};
 }
 function viewFull(r){const v=view(r);return S.side[r.id]?combine(r,v):v}
+const _x=0;
 const SETRE=/(Air Fry|Max Crisp|Roast|Bake|Dehydrate|Reheat)\b[^.;\d]*?(?:(\d{3})°F[^.;\d]*?)?(\d+)(?:–\d+)?\s*(minutes|min)\b/;
 function setting(steps){for(let i=0;i<steps.length;i++){const m=steps[i].match(SETRE);if(m&&(m[2]||m[1]==='Max Crisp'))return {i,btn:m[1],temp:m[2]||'450',mins:+m[3],m:m[0]}}return null}
 const sideOK=r=>!r.steps.some(s=>/SYNC/.test(s))&&r.buttons[0]!=='No cooking'&&r.buttons[0]!=='Microwave';
@@ -724,7 +795,7 @@ function combine(r,v){
  const f=v.tg/(sd.yield==='serves'?sd.base:sd.base);const sp={...plan(sd,v.tg),one:true};sp.f=sd.yield==='serves'?v.tg/sd.base:1;
  const sSteps=sd.steps.map(s=>adaptStep(scale(s,sp.f,'step'),sp));const sIng=sd.ing.map(i=>scale(i,sp.f,'ing'));
  const ms=setting(v.steps),ss=setting(sSteps);
- const fitsOne=!r.both||v.p.one;const sn=sd.short.toLowerCase();
+ const fitsOne=getF().dual&&(!r.both||v.p.one);const sn=sd.short.toLowerCase();
  let steps;
  const label=(st)=>st.btn==='Max Crisp'?`Max Crisp, ${st.mins} minutes`:`${st.btn} at ${st.temp}°F for ${st.mins} minutes`;
  if(fitsOne&&ms&&ss&&v.p.rounds===1){
@@ -736,8 +807,9 @@ function combine(r,v){
   if(half.length)steps.push('At the halfway beep, pull each basket out: '+half.join('; ')+'.');
   steps=steps.concat(v.steps.slice(ms.i+1).map(s=>'Main: '+s),sSteps.slice(ss.i+1).map(s=>'Side: '+s));
   steps.push('If the main has extra cooking after the beep, leave the side in its closed basket to stay warm. Then plate it all up.');
+  steps=steps.map(s=>modelText(s,r));
  }else{
-  steps=[`Cook the ${sn} first, then the main (the main needs both baskets at this size).`,...sSteps.map(s=>'Side: '+s),'Keep the side warm under foil.',...v.steps.map(s=>'Main: '+s)];
+  steps=[getF().dual?`Cook the ${sn} first, then the main (the main needs both baskets at this size).`:`Your air fryer has one basket: cook the ${sn} first, keep it warm under foil, then cook the main.`,...sSteps.map(s=>'Side: '+s),'Keep the side warm under foil.',...v.steps.map(s=>'Main: '+s)];
  }
  return {...v,steps,sideIng:sIng,side:sd,cook:Math.max(v.cook,sd.cook),prep:v.prep+Math.round(sd.prep*(sp.f>1?1+.35*(sp.f-1):1)),tools:[...new Set([...r.tools,...sd.tools])],sync:fitsOne&&v.p.rounds===1};
 }
@@ -763,12 +835,12 @@ function svControl(r,v){
 function detail(r){
  const v=viewFull(r);
  const spec=v.spec?`<div class="spec">${esc(v.spec)}</div>`:'';
- const banner=v.p.rounds>1?`<div class="warn"><b>Cook in ${v.p.rounds} rounds.</b> This is more food than the baskets hold at once. Prep everything, then cook it in ${v.p.rounds} rounds with the same time and temperature each round. Keep finished food warm under foil.</div>`:(v.p.one&&!v.side?`<div class="warn ok"><b>Small batch:</b> it all fits in one basket, so you can leave basket 2 empty and skip MATCH.</div>`:'');
+ const banner=v.p.rounds>1?`<div class="warn"><b>Cook in ${v.p.rounds} rounds.</b> This is more food than ${getF().dual?'the baskets hold':'your basket holds'} at once. Prep everything, then cook it in ${v.p.rounds} rounds with the same time and temperature each round. Keep finished food warm under foil.</div>`:(v.p.one&&!v.side&&getF().dual?`<div class="warn ok"><b>Small batch:</b> it all fits in one basket, so you can leave basket 2 empty and skip ${esc(getF().match==='MATCH'?'MATCH':getF().match)}.</div>`:'');
  return `<button class="back" data-act="back">← All recipes</button>
  <div class="dhead"><div><div class="meta"><span>${esc(r.chapter)}</span>${r.tags.filter(x=>TAGS.includes(x)).map(t=>`<span class="tag ${t==='Try something new'?'new':''}">${esc(t)}</span>`).join('')}</div><h2>${esc(r.short)}${v.side?` <span class="plus">+ ${esc(v.side.short)}</span>`:''}</h2>${r.intro.length?`<p class="intro">${esc(r.intro.join(' '))}</p>`:''}</div>
  <button class="star" aria-pressed="${S.fav.has(r.id)}" aria-label="Save to favourites" data-act="fav">${S.fav.has(r.id)?'★':'☆'}</button></div>
  ${svControl(r,v)}${sideControl(r,v)}
- <div class="panel"><div class="${r.buttons.length>1?'wide':''}"><small>${r.appl==='Air fryer'?'Air fryer button':'Cook with'}</small><b>${esc(r.appl==='Air fryer'?r.buttons.join(' + '):r.appl)}</b></div><div><small>Difficulty</small><b>${r.level}</b></div><div><small>Prep</small><b>${v.prep} min</b></div><div><small>Cook${v.p.rounds>1?` (${v.p.rounds} rounds)`:''}</small><b>${fmt(v.cook)}</b></div><div><small>Total</small><b>${fmt(v.prep+v.cook)}</b></div>${spec}</div>
+ <div class="panel"><div class="${r.buttons.length>1?'wide':''}"><small>${r.appl==='Air fryer'?'Air fryer button':'Cook with'}</small><b>${esc(r.appl==='Air fryer'?r.buttons.join(' + '):r.appl)}</b></div><div><small>Difficulty</small><b>${r.level}</b></div><div><small>Cost per serving</small><b>${r.price}${v.side&&v.side.price!==r.price?' + '+v.side.price:''}</b><small>${money((r.cpp||0)+(v.side?(v.side.cpp||0):0))} (rough)</small></div><div><small>Prep</small><b>${v.prep} min</b></div><div><small>Cook${v.p.rounds>1?` (${v.p.rounds} rounds)`:''}</small><b>${fmt(v.cook)}</b></div><div><small>Total</small><b>${fmt(v.prep+v.cook)}</b></div>${spec}</div>
  ${banner}
  <div class="actions"><button class="big" data-act="cook">Start cooking, step by step</button><button class="sec" data-act="addplan">Add to meal plan</button><button class="sec" data-act="copy">Copy shopping list</button></div>
  ${S.adding===r.id?addPicker(r,v):''}
@@ -821,7 +893,7 @@ function openCook(r){
  list.push({t:`Set out the ingredients (${v.yl.toLowerCase()}): `+v.ing.join('; ')+'.',small:true});
  if(v.sideIng)list.push({t:`For the side (${v.side.short}): `+v.sideIng.join('; ')+'.',small:true});
  if(v.p.rounds>1)list.push({t:`You're cooking ${v.p.rounds} rounds. Do all the prep first. Then fill the baskets in one layer, cook, and repeat until everything is cooked. Same time and temperature each round.`});
- if(v.p.one&&!v.side)list.push({t:'Small batch: everything fits in one basket. Leave basket 2 empty.'});
+ if(v.p.one&&!v.side&&getF().dual)list.push({t:'Small batch: everything fits in one basket. Leave basket 2 empty.'});
  v.steps.forEach(s=>list.push({t:s,timer:parseTimer(s)}));
  list.push({t:r.tools.includes('Meat thermometer')?'Check the safe temperature with your thermometer before eating. Then enjoy!':'Done. Enjoy!',end:true});
  C={r,list,i:0,left:0,run:false};
@@ -854,6 +926,7 @@ document.addEventListener('click',e=>{
  if(ds.pdays){PLAN.days=+ds.pdays;savePlan();render();return}
  if(ds.pmeal){const m=PLAN.opt.meals,i=m.indexOf(ds.pmeal);i<0?m.push(ds.pmeal):m.splice(i,1);savePlan();render();return}
  if(ds.ptime!==undefined){PLAN.opt.maxTime=+ds.ptime;savePlan();render();return}
+ if(ds.pbudget){PLAN.opt.budget=ds.pbudget;savePlan();render();return}
  if(ds.plevel){PLAN.opt.level=ds.plevel;savePlan();render();return}
  if(ds.pfill||ds.pshuf){const k=ds.pfill||ds.pshuf,[d,sl]=k.split('-');const used=new Set(Object.values(PLAN.items).map(v=>v.id));delete PLAN.items[k];fillSlot(+d,sl,used);if(!PLAN.start)PLAN.start=new Date().setHours(0,0,0,0);savePlan();render();return}
  if(ds.plock){PLAN.lock[ds.plock]=!PLAN.lock[ds.plock];savePlan();render();return}
@@ -872,7 +945,7 @@ document.addEventListener('click',e=>{
  if(a==='pclear'){PLAN.items={};PLAN.lock={};savePlan();render();return}
  if(a==='pcopy'){const txt=planShopping().map(g=>g.title+'\n'+g.ing.map(x=>'- '+x).join('\n')).join('\n\n');navigator.clipboard?.writeText(txt).then(()=>{t.textContent='Copied!'},()=>{t.textContent='Copy not allowed here'});return}
  if(a==='more'){S.limit+=96;render();return}
- if(a==='clear'){S.lvl=null;S.app=null;S.q='';$('#q').value='';S.ch=null;S.time='any';S.btn=null;S.tag=null;render()}
+ if(a==='clear'){S.lvl=null;S.app=null;S.price=null;S.q='';$('#q').value='';S.ch=null;S.time='any';S.btn=null;S.tag=null;render()}
  if(a==='clearhave'){S.have.clear();store.set('gf-have',[]);render()}
  if(a==='roll'){S.pick=null;t.classList.add('spin');setTimeout(render,250)}
  if(a==='back'){history.length>1?history.back():(location.hash='')}
@@ -897,6 +970,16 @@ function showPop(b){const g=gFind(b.dataset.term);if(!g)return;pop=document.crea
 function hidePop(){if(pop){pop.remove();pop=null}}
 window.addEventListener('scroll',hidePop,{passive:true});
 
+function drawKitchen(){
+ const F=getF(),Bl=getB();
+ $('#kbtn').textContent='My kitchen: '+F.short;
+ $('#kpanel').innerHTML=`<div class="kgrid"><label for="k-fryer"><b>Air fryer</b><select id="k-fryer">${FRYERS.map(x=>`<option value="${x.id}" ${x.id===F.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><small>${esc(F.note)}</small></label>
+ <label for="k-blender"><b>Blender</b><select id="k-blender">${BLENDERS.map(x=>`<option value="${x.id}" ${x.id===Bl.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><small>${esc(Bl.note)}</small></label></div>
+ <p class="note" style="margin:8px 0 0">Recipes update to match: button names, one vs two baskets, how many rounds fit, and blender cup names. Saved on this device.</p>`;
+}
+$('#kbtn').onclick=()=>{const p=$('#kpanel');p.hidden=!p.hidden;$('#kbtn').setAttribute('aria-expanded',String(!p.hidden));drawKitchen()};
+document.addEventListener('change',e=>{if(e.target.id==='k-fryer'){S.fryer=e.target.value;store.set('gf-fryer',S.fryer);SIDES=null;drawKitchen();render()}if(e.target.id==='k-blender'){S.blender=e.target.value;store.set('gf-blender',S.blender);drawKitchen();render()}});
+drawKitchen();
 $('#count').textContent=RECIPES.length+' recipes';
 render();
 })();

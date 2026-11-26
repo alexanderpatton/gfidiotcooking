@@ -95,5 +95,8 @@ for r in ALL:
     bb=re.sub(r'[^a-z0-9]+','-',r['name'].lower()).strip('-')[:44]; i=bb; n=2
     while i in seen: i=f"{bb}-{n}"; n+=1
     seen[i]=1; r['id']=i
+from cost import cost as _cost, tier as _tier
+for r in ALL:
+    p=_cost(r); r['cpp']=round(p,2); r['price']=_tier(p)
 json.dump(ALL,open('../recipes.json','w'),ensure_ascii=False,separators=(',',':'))
 import os; print(os.path.getsize('../recipes.json'))
