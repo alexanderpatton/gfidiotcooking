@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gluten Free Cooking For Idiots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday kitchen tool, friendly and very plain-spoken for a beginner
+   IDEA the air fryer's own control panel: dark panel, lit buttons, a timer readout; recipes as tickets on the counter
+   PICTURE the working finder itself: big search, ingredient pantry, results; cook mode is a giant step + timer like the fryer display
+   COLOUR fry-gold band, charcoal panel grey, ketchup red accent, white counter; night = charcoal ground, gold stays
+   TYPE Rubik 800 display + Atkinson Hyperlegible (built for easy reading)
+   LAYOUT gold header with title, search and modes across the top; filters row; card grid. Phone: stacked, one column */
+:root{color-scheme:light dark;--disp:Rubik,"Segoe UI",system-ui,-apple-system,sans-serif;--bg:light-dark(#ffffff,#16171a);--card:light-dark(#ffffff,#1f2125);--ink:light-dark(#1c1915,#f3efe6);--soft:light-dark(#5d574d,#b9b2a5);--line:light-dark(#e6e0d4,#33363c);--gold:#ffc233;--goldd:light-dark(#fff3cf,#3a2f12);--char:#2a2c30;--red:light-dark(#c92a22,#ff6b5e);--ok:light-dark(#1d7a3c,#5fd38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header.top{background:var(--gold);color:#1c1915;padding-block:22px 0}
+.brand{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
+.brand h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.brand p{margin:4px 0 0;font-size:16px;max-width:52ch}
+.count{font-family:var(--disp);font-weight:800;font-size:15px;background:#1c1915;color:var(--gold);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.forbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cfor{display:flex;align-items:center;gap:6px;background:#1c1915;color:#fff;border-radius:999px;padding:4px 6px 4px 14px;font-size:15px}
+.cfor b{font-family:var(--disp);font-size:18px;min-width:3.2ch;text-align:center;color:var(--gold);white-space:nowrap}
+.cfor button{width:36px;height:36px;border-radius:50%;border:0;background:var(--gold);color:#1c1915;font-weight:800;font-size:20px;line-height:1}
+.searchrow{display:flex;gap:10px;margin-top:18px}
+.search{flex:1;display:flex;align-items:center;background:#fff;border:3px solid #1c1915;border-radius:14px;padding:0 14px;min-height:56px}
+.search svg{flex:none}
+.search input{flex:1;border:0;background:transparent;font-size:18px;padding:12px 10px;outline:none;color:#1c1915}
+.search:focus-within{box-shadow:0 0 0 3px #fff,0 0 0 6px #1c1915}
+.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.tab{flex:none;border:0;background:transparent;color:#1c1915;font-family:var(--disp);font-weight:600;font-size:16px;padding:12px 16px;border-radius:12px 12px 0 0;min-height:48px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab:hover:not([aria-selected=true]){background:rgba(0,0,0,.08)}
+main{padding-block:20px 60px}
+.filters{display:grid;gap:10px;margin-bottom:18px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flab{font-weight:700;font-size:15px;color:var(--soft);width:5.5em;flex:none}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:15px;min-height:40px;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--char);border-color:var(--char);color:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true],.dk .chip[aria-pressed=true]{background:var(--gold);color:#1c1915;border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--gold);color:#1c1915;border-color:var(--gold)}}
+.fwrap{margin-bottom:6px}.fwrap summary{font-family:var(--disp);font-weight:600;font-size:17px;cursor:pointer;padding:10px 0;min-height:44px;list-style-position:inside}.fwrap[open] summary{margin-bottom:6px}
+.resbar{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.resbar strong{font-family:var(--disp);font-size:20px}
+.linkbtn{background:none;border:0;color:var(--red);font-weight:700;padding:8px 0;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card h3{font-size:20px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--soft)}
+.time{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--ink);white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pbtn{background:var(--char);color:#fff;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;white-space:nowrap;border-bottom:3px solid #111}
+.pbtn.lit{box-shadow:inset 0 0 0 2px var(--gold)}
+.pbtn.app{background:var(--red);border-bottom-color:#7a1712}
+.lvl{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:8px;background:var(--goldd)}.l-Medium{background:color-mix(in srgb,var(--gold) 45%,transparent)}.l-Challenge{background:var(--red);color:#fff}
+.tag{border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;font-size:13px;white-space:nowrap;color:var(--soft)}
+.tag.new{color:var(--red)}
+.have{font-size:14px;font-weight:700}
+.have.ok{color:var(--ok)}.have.miss{color:var(--red)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--soft)}
+.pantry{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:18px}
+.pgroup{background:var(--goldd);border-radius:16px;padding:14px}
+.pgroup h3{font-size:17px;margin-bottom:10px}
+.pgroup .frow{gap:6px}
+.note{font-size:15px;color:var(--soft);margin:0 0 14px}
+/* detail */
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;font-weight:700;padding:10px 0;min-height:44px;color:var(--ink)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.dhead h2{font-size:clamp(30px,4.5vw,44px);font-weight:800}
+.star{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.star[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1c1915}
+.intro{font-size:18px;color:var(--soft);margin:10px 0 0;max-width:65ch}
+.sv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0}.sv>span{font-weight:700}.sv>button:not(.chip){width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-size:22px;font-weight:800;line-height:1}.sv>b{font-family:var(--disp);font-size:26px;min-width:2ch;text-align:center}.sv small{color:var(--soft);font-size:14px;width:100%}
+.warn{background:color-mix(in srgb,var(--red) 12%,var(--bg));border-left:5px solid var(--red);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 16px}.warn.ok{background:var(--goldd);border-color:var(--gold)}
+.alt{margin-top:18px;border:2px solid var(--line);border-radius:14px;padding:10px 14px}.alt summary{font-weight:700;cursor:pointer;min-height:32px}.alt p{margin:8px 0 0;font-size:16px}
+.picker{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--goldd);border-radius:14px;padding:12px 14px;margin:-6px 0 16px}.picker select,.gen select{font-size:16px;min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:4px 8px;background:var(--card);color:var(--ink)}
+.gen{display:grid;gap:10px;background:var(--goldd);border-radius:18px;padding:16px;margin-bottom:18px}.genrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.ck{display:flex;gap:8px;align-items:center;font-size:15px;min-height:36px}.ck input{width:20px;height:20px;accent-color:var(--char)}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.week{display:grid;gap:8px;min-width:min-content}.dh{font-family:var(--disp);font-weight:800;text-align:center;background:var(--char);color:#fff;border-radius:10px;padding:6px}.sh{font-family:var(--disp);font-weight:600;align-self:center}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-height:96px}.slot a{color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}.slot a span{color:var(--soft)}.slot small{color:var(--soft);font-size:13px}.slot.locked{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.empty-slot{border-style:dashed;align-items:center;justify-content:center}.sbtn{display:flex;gap:4px;margin-top:auto}.sbtn button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;min-width:36px;min-height:32px;font-size:14px;color:var(--ink)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.sidebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;padding:12px 14px;border:2px dashed var(--line);border-radius:14px}.sidebox label{display:flex;flex-direction:column}.sidebox small{color:var(--soft);font-size:14px}
+#addside{font-size:16px;min-height:44px;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink);max-width:100%}
+.plus{color:var(--red);font-size:.6em;display:inline-block}.who{display:inline-block;background:var(--char);color:#fff;border-radius:6px;padding:0 7px;margin-right:6px;font-size:14px}
+.panel{background:var(--char);color:#fff;border-radius:18px;padding:16px;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.panel div{border-left:3px solid var(--gold);padding-left:12px}
+.panel small{display:block;color:#c9c4ba;font-size:13px}
+.panel b{font-family:var(--disp);font-size:22px}
+.panel .wide{grid-column:span 2}
+.spec{grid-column:1/-1;border:0!important;padding:0!important;font-size:15px;color:#e8e3d8}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.cols h3{font-size:22px;margin:6px 0 10px}
+.box{background:var(--goldd);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.box h3{margin-top:0}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{border-bottom:1px solid var(--line)}
+ul.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;cursor:pointer;min-height:44px}
+ul.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--char)}
+ul.check input:checked+span{text-decoration:line-through;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:4px 10px;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font-family:var(--disp);font-weight:800;font-size:20px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1c1915;display:grid;place-items:center}
+.term{border:0;background:none;padding:0;border-bottom:2px dotted var(--red);color:inherit;font:inherit;cursor:help}
+.setit{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:var(--soft)}.setit .arrow{color:var(--soft)}
+.cbody .setit{font-size:17px;color:#bdb6a8}.cbody .setit .pbtn{font-size:17px;padding:6px 12px}
+.notes p{background:var(--card);border-left:4px solid var(--red);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.big{background:var(--red);color:#fff;border:0;border-radius:14px;padding:14px 22px;font-family:var(--disp);font-weight:800;font-size:19px;min-height:56px}
+.sec{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:700;min-height:56px}
+.pop{position:fixed;z-index:30;max-width:min(340px,90vw);background:var(--char);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.pop b{color:var(--gold)}
+function setIt(s){
+ const out=[];
+ for(const m of s.matchAll(/(Air Fry|Max Crisp|Roast|Bake|Reheat|Dehydrate)\b[^.;\d]*?(?:(\d{3})°F[^.;\d]*?)?(\d+(?:\.\d+)?)(?:–\d+)?\s*(minutes|min|hours?)\b/g)){
+  const temp=m[2]||(m[1]==='Max Crisp'?'450':'');if(!temp)continue;
+  const b=(s.slice(Math.max(0,m.index-12),m.index).match(/Basket (\d)/i)||[])[1];
+  out.push(`<div class="setit" aria-label="How to set it"><span>${b?'Basket '+b+':':'Set it:'}</span><span class="pbtn">${m[1]}</span><span class="arrow">→</span><span class="pbtn lit">${temp}°F</span><span class="arrow">→</span><span class="pbtn lit">${m[3]} ${/h/.test(m[4])?'hr':'min'}</span>${b?'':'<span class="arrow">→</span><span class="pbtn">Start</span>'}</div>`);
+ }
+ if(out.length>1&&/SYNC/.test(s))out.push('<div class="setit"><span>Then:</span><span class="pbtn">SYNC</span><span class="arrow">→</span><span class="pbtn">Start</span></div>');
+ return out.join('');
+}
+/* cook mode */
+.cook{position:fixed;inset:0;z-index:20;background:#1b1c1f;color:#f6f1e6;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(16px,env(safe-area-inset-top)) max(16px,4vw) max(16px,env(safe-area-inset-bottom))}
+.cook[hidden]{display:none}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ctop h2{font-size:18px;color:var(--gold)}
+.x{background:#33353a;border:0;color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px}
+.cbody{overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:20px;max-width:900px;width:100%;margin:0 auto;padding-block:16px}
+.cstep{font-size:13px;color:#bdb6a8;font-weight:700}
+.prog{height:8px;background:#33353a;border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.ctext{font-family:var(--disp);font-weight:600;font-size:clamp(24px,4vw,38px);line-height:1.25;letter-spacing:-.01em}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#000;border-radius:18px;padding:14px 18px;border:2px solid #33353a}
+.lcd{font-family:var(--disp);font-weight:800;font-size:clamp(40px,8vw,64px);color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:4.2ch}
+.lcd.done{color:#ff6b5e;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.3}}
+.timer button{background:#33353a;border:0;color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px}
+.timer button.go{background:var(--gold);color:#1c1915}
+.cnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;width:100%;margin:0 auto}
+.cnav button{min-height:64px;border-radius:16px;border:0;font-family:var(--disp);font-weight:800;font-size:20px}
+.cnav .prev{background:#33353a;color:#fff}.cnav .next{background:var(--gold);color:#1c1915}
+.cnav button:disabled{opacity:.35}
+/* surprise */
+.dice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;background:var(--char);color:#fff;border-radius:20px;padding:clamp(18px,3vw,32px)}
+.dice h2{font-size:clamp(28px,4vw,42px);color:var(--gold);margin:8px 0}
+.dice p{color:#ddd7cb;margin:0 0 14px}
+.dice .meta{color:#ddd7cb}.dice .time{color:#fff}
+.diebtn{background:var(--gold);color:#1c1915;border:0;border-radius:18px;font-family:var(--disp);font-weight:800;font-size:22px;min-height:120px;width:100%;display:grid;place-items:center;gap:4px}
+.diebtn svg{transition:transform .5s}
+.spin svg{transform:rotate(360deg)}
+/* basics */
+.basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.basics section{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.basics h3{font-size:21px;margin-bottom:8px}
+.basics table{width:100%;border-collapse:collapse;font-size:15px}
+.basics td,.basics th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.basics th{font-size:13px;color:var(--soft)}
+.basics table.temps td:last-child{white-space:nowrap}
+.basics section{min-width:0;overflow-wrap:break-word}.basics table{table-layout:auto}.basics table:not(.temps):not(.fixes) td:first-child{width:1%;white-space:nowrap}.basics table.fixes td:first-child{white-space:normal;width:32%}
+dl.gl{margin:0;display:grid;gap:8px}
+dl.gl dt{font-weight:700}dl.gl dd{margin:0 0 6px;color:var(--soft);font-size:15px}
+.basics ol,.basics ul{padding-left:20px;margin:0}.basics li{margin:6px 0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.dice{grid-template-columns:minmax(0,1fr)}.flab{width:100%}}
+@media(max-width:600px){.searchrow{margin-top:14px}.tab{padding:10px 12px;font-size:15px}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand">
+   <div>
+    <h1>Gluten Free Cooking For Idiots</h1>
+   </div>
+   <div class="forbox"><span class="count" id="count">Loading…</span>
+    <div class="cfor" role="group" aria-label="Cooking for"><span>Cooking for</span><button id="cfminus" aria-label="Fewer people">−</button><b id="cfv">1</b><button id="cfplus" aria-label="More people">+</button></div></div>
+  </div>
+  <div class="searchrow">
+   <label class="search" for="q">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#1c1915" stroke-width="2.5"/><path d="M15.5 15.5 21 21" stroke="#1c1915" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Search: wings, bacon, burger, carrots…" autocomplete="off" aria-label="Search recipes">
+   </label>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Modes">
+   <button class="tab" role="tab" id="t-browse" data-v="browse">All recipes</button>
+   <button class="tab" role="tab" id="t-pantry" data-v="pantry">What I have</button>
+   <button class="tab" role="tab" id="t-random" data-v="random">Surprise me</button>
+   <button class="tab" role="tab" id="t-fav" data-v="fav">Favourites</button>
+   <button class="tab" role="tab" id="t-plan" data-v="plan">Meal plan</button>
+   <button class="tab" role="tab" id="t-basics" data-v="basics">Beginner basics</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap" id="main"></main>
+
+<div class="cook" id="cook" hidden role="dialog" aria-modal="true" aria-labelledby="cname">
+ <div class="ctop"><h2 id="cname"></h2><button class="x" id="cclose">Close</button></div>
+ <div class="cbody" id="cbody"></div>
+ <div class="cnav"><button class="prev" id="cprev">Back</button><button class="next" id="cnext">Next step</button></div>
+</div>
+
+<template id="basics-tpl">
+ <p class="note">Everything a first-time cook needs to know before using any recipe. Tap any <span style="border-bottom:2px dotted var(--red)">dotted word</span> in a recipe to see what it means.</p>
+ <div class="basics">
+  <section>
+   <h3>Your 6 buttons</h3>
+   <table><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><span class="pbtn">Air Fry</span></td><td>Crispy outside, fast. Wings, fingers, nuggets, fries, bacon, toast.</td></tr>
+    <tr><td><span class="pbtn">Max Crisp</span></td><td>Hottest setting (450°F). Frozen fries, frozen GF nuggets, tater tots.</td></tr>
+    <tr><td><span class="pbtn">Roast</span></td><td>Even browning on meat and veg. Beef, sausages, carrots, potatoes, skewers.</td></tr>
+    <tr><td><span class="pbtn">Bake</span></td><td>Gentler heat. Eggs, desserts, foil-packet "steamed" veggies.</td></tr>
+    <tr><td><span class="pbtn">Reheat</span></td><td>Warms leftovers without making them soggy.</td></tr>
+    <tr><td><span class="pbtn">Dehydrate</span></td><td>Very low heat for hours. Jerky, apple and banana chips.</td></tr>
+   </tbody></table>
+  </section>
+  <section>
+   <h3>How to start any recipe</h3>
+   <ol>
+    <li>Put the crisper plate in the basket (it's the flat grate; it lets air flow underneath).</li>
+    <li>Put food in, slide the basket in until it clicks.</li>
+    <li>Press the basket number (1 or 2), then the button the recipe names.</li>
+    <li>Use the temp arrows to set the temperature, and the time arrows to set the minutes.</li>
+    <li>Press Start. Pull the basket out any time to shake or flip; it pauses on its own.</li>
+   </ol>
+  </section>
+  <section>
+   <h3>SYNC and MATCH</h3>
+   <ul>
+    <li><b>SYNC:</b> different food in each basket, both finish together. Set basket 1, set basket 2, press SYNC, press Start. The fryer waits before starting the shorter one.</li>
+    <li><b>MATCH:</b> same food in both baskets (a double batch). Set basket 1, press MATCH, press Start.</li>
+   </ul>
+  </section>
+  <section>
+   <h3>Safe inside temperatures</h3>
+   <table class="temps"><thead><tr><th>Food</th><th>Done at</th></tr></thead><tbody>
+    <tr><td>Chicken, any cut</td><td>165°F / 74°C</td></tr>
+    <tr><td>Ground beef, burgers, meatballs</td><td>160°F / 71°C</td></tr>
+    <tr><td>Sausages, ground pork</td><td>160°F / 71°C</td></tr>
+    <tr><td>Pork chops, tenderloin</td><td>145°F / 63°C + rest</td></tr>
+    <tr><td>Fish</td><td>145°F / 63°C</td></tr>
+    <tr><td>Steak, roast beef</td><td>130–150°F / 54–66°C</td></tr>
+   </tbody></table>
+   <p class="note" style="margin:10px 0 0">Push the thermometer into the thickest part, not touching bone.</p>
+  </section>
+  <section>
+   <h3>Celiac kitchen rules</h3>
+   <ol>
+    <li>Keep this air fryer 100% gluten-free. No regular breaded food or bread in it, ever.</li>
+    <li>Read every label, every time. Look for a gluten-free claim.</li>
+    <li>Watch for wheat in sausages, seasoning blends, soy sauce (use GF tamari), Worcestershire, BBQ sauce, coated fries and oats.</li>
+    <li>Use your own butter, condiments and cutting board if you share a kitchen.</li>
+   </ol>
+  </section>
+  <section>
+   <h3>Fixes for common problems</h3>
+   <table class="fixes"><tbody>
+    <tr><td><b>Soggy food</b></td><td>One layer only; pat food dry; spray a little oil.</td></tr>
+    <tr><td><b>Breading falls off</b></td><td>Flour, egg, crumbs in that order; press crumbs on; flip once, gently.</td></tr>
+    <tr><td><b>Burnt outside, raw inside</b></td><td>Lower 25°F and add time.</td></tr>
+    <tr><td><b>White smoke</b></td><td>Pour off grease halfway; add 2 tbsp water under the crisper plate.</td></tr>
+    <tr><td><b>Food flies around</b></td><td>Pin light things with toothpicks or a small trivet.</td></tr>
+   </tbody></table>
+  </section>
+  <section>
+   <h3>Pressure cooker basics</h3>
+   <ol>
+    <li>Always add at least 1 cup of thin liquid (water or broth). No liquid = no pressure and a BURN warning.</li>
+    <li>Never fill past the ⅔ line (½ for rice, beans and foamy foods).</li>
+    <li>Brown meat on Sauté, then pour in the liquid and scrape the bottom clean before sealing.</li>
+    <li>Lid on, valve to Sealing, choose Pressure Cook on High and the minutes. It takes about 10 minutes to build pressure before the countdown starts.</li>
+    <li>Release: natural (wait) or quick (turn valve to Venting, using a spoon). Open the lid only after the float valve drops.</li>
+    <li>Thicken sauces after cooking with a cornstarch slurry on Sauté.</li>
+   </ol>
+  </section>
+  <section>
+   <h3>Magic Bullet basics</h3>
+   <ul>
+    <li><b>Tall cup (20 oz)</b> for smoothies and batters. <b>Short cup (12 oz)</b> for dips, dressings and chopping.</li>
+    <li>Liquids first, frozen things last. Stay below the MAX line.</li>
+    <li>Twist the cross blade on tight, flip onto the base, press down to blend. Pulse for chunky, hold for smooth.</li>
+    <li>Blend no more than about a minute at a time; it's a 250 W motor.</li>
+    <li><b>Never blend anything hot</b>: steam builds pressure in the sealed cup. Let it cool first.</li>
+    <li>Cups and blade are dishwasher-safe; the motor base is not. Wipe it with a damp cloth.</li>
+   </ul>
+  </section>
+  <section>
+   <h3>Which appliance when?</h3>
+   <table><tbody>
+    <tr><td><b>Air fryer</b></td><td>Your default: crispy, fast, easy cleanup. Most recipes here.</td></tr>
+    <tr><td><b>Microwave</b></td><td>Fastest for eggs, rice, steamed veg, mug meals and reheating soft foods.</td></tr>
+    <tr><td><b>Magic Bullet</b></td><td>Smoothies, shakes, dips, dressings, batters, breadcrumbs. No cooking.</td></tr>
+    <tr><td><b>Pressure cooker</b></td><td>Tough cuts made tender in about an hour: pot roast, stew, pulled pork, chili, soups.</td></tr>
+    <tr><td><b>Oven</b></td><td>Big batches and things too large for the baskets (whole chicken, lasagna, a full tray of cookies).</td></tr>
+    <tr><td><b>Stove</b></td><td>Pasta, pancakes and classic pan cooking.</td></tr>
+   </tbody></table>
+  </section>
+  <section style="grid-column:1/-1">
+   <h3>Cooking words, explained</h3>
+   <dl class="gl" id="gloss"></dl>
+  </section>
+ </div>
+</template>
+
+<script>
+__SCALE__
+</script>
+<script>
+(async()=>{
+let RECIPES=[];
+try{RECIPES=await (await fetch('recipes.json')).json()}catch(e){document.getElementById('main').innerHTML='<div class="empty">Recipes could not load. Refresh the page to try again.</div>';return}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const GLOSS=[
+ ['single layer','Food spread out flat with nothing stacked on top. Hot air has to touch every piece to make it crispy.'],
+ ['pat','Press gently with a paper towel to soak up moisture. Dry food gets crispy; wet food steams.'],
+ ['shake','Pull the basket out by the handle and give it a couple of firm shakes so pieces turn over. The fryer pauses while it is out.'],
+ ['flip','Turn each piece over with tongs so the other side browns.'],
+ ['toss','Mix food with oil or seasoning in a bowl by stirring or shaking until everything is coated.'],
+ ['crisper plate','The flat grate that sits in the bottom of each basket. Keep it in for almost every recipe.'],
+ ['SYNC','Button that makes both baskets finish at the same time when they have different settings.'],
+ ['MATCH','Button that copies basket 1 settings to basket 2 for a double batch.'],
+ ['thermometer','An instant-read meat thermometer. Push the tip into the thickest part of the meat and read the number.'],
+ ['rest','Leave cooked meat on a plate or board for a few minutes before cutting so the juices stay inside.'],
+ ['across the grain','Meat has lines running through it. Slice across those lines, not along them, for tender pieces.'],
+ ['marinade','A flavoured liquid that meat sits in before cooking.'],
+ ['marinate','Let food sit in a flavoured liquid (in the fridge) before cooking.'],
+ ['whisk','Stir quickly with a fork or whisk until smooth and blended.'],
+ ['florets','The small tree-shaped pieces you cut off a head of broccoli.'],
+ ['crimp','Pinch and fold the edges of foil tightly so steam can\'t escape.'],
+ ['zest','The thin coloured outer skin of a lemon, grated off. Avoid the bitter white part underneath.'],
+ ['mandoline','A slicer that cuts very thin, even slices. Always use the hand guard.'],
+ ['parchment','Non-stick baking paper. Air fryer liners are pre-cut rounds with holes. Never let it sit in the fryer empty.'],
+ ['panko','Light, crunchy breadcrumbs. Always buy the gluten-free kind.'],
+ ['tamari','A soy sauce made without wheat. Check the label says gluten-free.'],
+ ['cornstarch','A fine white powder that makes coatings extra crispy and thickens sauces. Naturally gluten-free.'],
+ ['silver skin','The thin shiny white layer on pork tenderloin. Slide a sharp knife under it and trim it off; it gets chewy.'],
+ ['ramekin','A small oven-safe dish, about the size of a mug.'],
+ ['dredge','Roll food in flour to coat it.'],
+ ['Max Crisp','The hottest setting (450°F), for frozen foods.'],
+ ['natural release','On a pressure cooker: leave the valve closed after cooking so the pressure drops by itself (10+ minutes). Meat stays tender.'],
+ ['quick release','On a pressure cooker: turn the valve to Venting right away to let the steam out. Keep your hand and face away.'],
+ ['Sauté','The pressure cooker setting that heats the pot like a frying pan, for browning meat or thickening sauce.'],
+ ['Sealing','The valve position that lets the pressure cooker build pressure. Venting lets steam out.'],
+ ['trivet','The small metal rack that sits in the bottom of the pressure cooker to hold food above the water.'],
+ ['pulse','On the Magic Bullet: press down for 1 second and let go. Repeat. Good for chunky salsa and chopping.'],
+ ['MAX line','The line on the Magic Bullet cup. Filling past it can leak or strain the 250 W motor.'],
+ ['slurry','Cornstarch stirred into cold water. Stir it into hot liquid to thicken it into gravy or sauce.'],
+ ['Dehydrate','A very low setting that slowly dries food over hours.'],
+];
+const gRe=new RegExp('\\b('+GLOSS.map(g=>g[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(s|ed|ing)?\\b','gi');
+const gFind=w=>GLOSS.find(g=>g[0].toLowerCase()===w.toLowerCase());
+const withTerms=t=>{const seen=new Set();return esc(t).replace(gRe,(m,w)=>{const k=gFind(w);if(!k||seen.has(k[0]))return m;seen.add(k[0]);return `<button type="button" class="term" data-term="${esc(k[0])}">${m}</button>`})};
+
+const ING=[
+ {g:'Meat & eggs',k:'Chicken',r:/chicken(?! (wings|drumsticks|seasoning|fingers or nuggets|and veggie))/i},
+ {g:'Meat & eggs',k:'Chicken wings',r:/wings/i},
+ {g:'Meat & eggs',k:'Drumsticks',r:/drumstick/i},
+ {g:'Meat & eggs',k:'Ground beef',r:/ground beef/i},
+ {g:'Meat & eggs',k:'Steak',r:/steak|sirloin(?! tip)|strip loin|ribeye|flank/i},
+ {g:'Meat & eggs',k:'Beef roast',r:/roast$|round roast|tip or eye|eye of round|top round/i},
+ {g:'Meat & eggs',k:'Pork',r:/pork/i},
+ {g:'Meat & eggs',k:'Bacon',r:/bacon/i},
+ {g:'Meat & eggs',k:'Sausages',r:/sausage(?! patties)|smokies|pepperoni/i},
+ {g:'Meat & eggs',k:'Hot dogs',r:/hot dog(?! or burger buns| bun)/i},
+ {g:'Meat & eggs',k:'Ham',r:/\bham\b/i},
+ {g:'Meat & eggs',k:'White fish',r:/cod|haddock/i},
+ {g:'Meat & eggs',k:'Eggs',r:/\beggs?\b(?! bites)/i},
+ {g:'Dairy',k:'Cheddar / cheese',r:/cheddar|shredded cheese|slices? (of )?cheese|cheese,|tex-mex|\bcheese$|provolone/i},
+ {g:'Dairy',k:'Mozzarella',r:/mozzarella/i},
+ {g:'Dairy',k:'Parmesan',r:/parmesan/i},
+ {g:'Dairy',k:'Butter',r:/butter/i},
+ {g:'Dairy',k:'Milk',r:/\bmilk\b/i},
+ {g:'Dairy',k:'Sour cream',r:/sour cream/i},
+ {g:'Dairy',k:'Cream cheese',r:/cream cheese/i},
+ {g:'Fruit & veg',k:'Potatoes',r:/(?<!sweet )potato(?!e?s? chips)|russet/i},
+ {g:'Fruit & veg',k:'Sweet potato',r:/sweet potato/i},
+ {g:'Fruit & veg',k:'Hash browns / tots',r:/hash brown|tots/i},
+ {g:'Fruit & veg',k:'Frozen fries',r:/frozen (gf )?fries/i},
+ {g:'Fruit & veg',k:'Carrots',r:/carrot/i},
+ {g:'Fruit & veg',k:'Broccoli',r:/broccoli/i},
+ {g:'Fruit & veg',k:'Bell peppers',r:/bell pepper|sweet (green )?pepper/i},
+ {g:'Fruit & veg',k:'Onion',r:/onion(?! powder)/i},
+ {g:'Fruit & veg',k:'Mushrooms',r:/mushroom/i},
+ {g:'Fruit & veg',k:'Zucchini',r:/zucchini/i},
+ {g:'Fruit & veg',k:'Corn',r:/(?<!pop)\bcorn\b(?! tortilla| or gf| cereal|bread)|cobs/i},
+ {g:'Fruit & veg',k:'Apples',r:/\bapples?\b/i},
+ {g:'Fruit & veg',k:'Bananas',r:/banana/i},
+ {g:'Fruit & veg',k:'Lettuce / tomato',r:/lettuce|tomato(?!( or marinara)? sauce)/i},
+ {g:'Fruit & veg',k:'Lemon',r:/lemon/i},
+ {g:'Bread & pantry',k:'GF bread',r:/gf bread(?!crumb)/i},
+ {g:'Bread & pantry',k:'GF buns',r:/buns?\b|rolls/i},
+ {g:'Bread & pantry',k:'GF tortillas',r:/gf (flour )?tortilla|gf tortillas|corn or gf flour|large gf/i},
+ {g:'Bread & pantry',k:'Corn tortillas',r:/corn tortillas|taco shells/i},
+ {g:'Bread & pantry',k:'Tortilla chips',r:/tortilla chips/i},
+ {g:'Bread & pantry',k:'GF panko / crumbs',r:/panko|breadcrumb|breading/i},
+ {g:'Bread & pantry',k:'GF flour',r:/gf (all-purpose )?flour(?! tortilla)/i},
+ {g:'Bread & pantry',k:'GF oats',r:/oats/i},
+ {g:'Bread & pantry',k:'Rice',r:/\brice\b(?! or corn)(?! vinegar)/i},
+ {g:'Bread & pantry',k:'GF pasta',r:/spaghetti|pasta/i},
+ {g:'Bread & pantry',k:'GF tamari',r:/tamari/i},
+ {g:'Bread & pantry',k:'Honey',r:/honey/i},
+ {g:'Bread & pantry',k:'Maple syrup',r:/maple/i},
+ {g:'Bread & pantry',k:'Ketchup / mustard',r:/ketchup|mustard/i},
+ {g:'Bread & pantry',k:'Mayonnaise',r:/mayo/i},
+ {g:'Bread & pantry',k:'BBQ / pizza sauce',r:/bbq sauce|pizza sauce|marinara|tomato sauce/i},
+ {g:'Bread & pantry',k:'GF ranch',r:/ranch/i},
+ {g:'Bread & pantry',k:'Chocolate',r:/chocolate/i},
+ {g:'Bread & pantry',k:'Pickles',r:/pickle|relish/i},
+ {g:'Bread & pantry',k:'Box mix (GF)',r:/brownie mix|pancake mix|cornbread mix/i},
+ {g:'Bread & pantry',k:'Snack extras',r:/peanuts|cashews|chickpeas|pretzels|cereal|marshmallow|graham/i},
+];
+const SKIP=/sauces chapter|^same |^dipping sauce|^toppings|^dip:|^sauce:|^glaze:|^after cooking|^rub:|^mild marinade|^marinade:/i;
+for(const r of RECIPES){
+ const req=new Set(),opt=new Set();
+ for(const line of r.ing){
+  if(SKIP.test(line))continue;
+  const optional=/optional|to serve|^cooked |, cooked|if you like/i.test(line);
+  const hits=ING.map(i=>{const m=line.match(i.r);return m?{k:i.k,at:m.index}:null}).filter(Boolean).sort((a,b)=>a.at-b.at);
+  hits.forEach((h,n)=>{const before=n?line.slice(hits[n-1].at,h.at):'';((optional||/\bor\b/i.test(before)&&!/,/.test(before))?opt:req).add(h.k)});
+ }
+ r.req=[...req];r.opt=[...opt].filter(k=>!req.has(k));
+ r.short=r.name.replace(/\s*\((DualZone meal|homemade)\)/i,'');
+ r.lower=(r.name+' '+r.chapter+' '+(r.appls||[]).join(' ')+' '+r.ing.join(' ')+' '+r.intro.join(' ')+' '+r.tags.join(' ')+' '+r.buttons.join(' ')).toLowerCase();
+}
+const CHAPTERS=['Full DualZone meals','Breakfast','Lunch','Dinner','Chinese takeout at home','Ready-made GF (frozen)','Drinks and smoothies','Sides and veggies','Snacks','Desserts','Sauces, dips and seasoning blends'];
+const CHS={'Drinks and smoothies':'Drinks','Full DualZone meals':'Full meals','Ready-made GF (frozen)':'Ready-made','Sides and veggies':'Sides','Sauces, dips and seasoning blends':'Sauces','Chinese takeout at home':'Chinese takeout'};
+const LEVELS=['Easy','Medium','Challenge'];
+const APPS=['Air fryer','Microwave','Magic Bullet','Oven','Stove','Pressure cooker'];const ARANK=a=>{const i=APPS.indexOf(a);return i<0?3.5:i};
+const TIMES=[['any','Any time'],[15,'15 min or less'],[30,'30 min or less'],[60,'1 hour or less'],[999,'Over 1 hour']];
+const BTNS=['Air Fry','Max Crisp','Roast','Bake','Reheat','Dehydrate'];
+const TAGS=['DualZone meal','Try something new','Freezer-friendly','Café-inspired'];
+
+const S={app:null,side:{},view:'browse',q:'',ch:null,time:'any',btn:null,tag:null,lvl:null,limit:48,cfor:store.get('gf-for',1),sv:{},have:new Set(store.get('gf-have',[])),fav:new Set(store.get('gf-fav',[])),pick:null};
+const fmt=m=>m>=60?(m%60?`${Math.floor(m/60)} hr ${m%60} min`:`${m/60} hr`):`${m} min`;
+
+function filtered(){
+ const words=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+ return RECIPES.filter(r=>{
+  if(words.length&&!words.every(w=>r.lower.includes(w)))return false;
+  if(S.ch&&r.chapter!==S.ch)return false;
+  if(S.time!=='any'){if(S.time===999?r.total<=60:r.total>S.time)return false}
+  if(S.btn&&!r.buttons.includes(S.btn))return false;
+  if(S.tag&&!r.tags.includes(S.tag))return false;
+  if(S.lvl&&r.level!==S.lvl)return false;
+  if(S.app&&!(r.appls||[r.appl]).includes(S.app))return false;
+  return true;
+ }).sort((a,b)=>ARANK(a.appl)-ARANK(b.appl));
+}
+const chip=(label,on,attrs)=>`<button class="chip" aria-pressed="${on}" ${attrs}>${esc(label)}</button>`;
+function filterBar(){
+ return `<details class="fwrap" ${S.fopen??(innerWidth>700)?'open':''}><summary>Filters${(S.ch||S.time!=='any'||S.btn||S.tag||S.lvl||S.app)?' (on)':''}</summary><div class="filters">
+ <div class="frow"><span class="flab">Appliance</span>${chip('Any (air fryer first)',!S.app,'data-f="app" data-v=""')}${APPS.map(b=>chip(b,S.app===b,`data-f="app" data-v="${b}"`)).join('')}</div>
+ <div class="frow"><span class="flab">Meal</span>${chip('All',!S.ch,'data-f="ch" data-v=""')}${CHAPTERS.map(c=>chip(CHS[c]||c,S.ch===c,`data-f="ch" data-v="${esc(c)}"`)).join('')}</div>
+ <div class="frow"><span class="flab">Total time</span>${TIMES.map(([v,l])=>chip(l,String(S.time)===String(v),`data-f="time" data-v="${v}"`)).join('')}</div>
+ <div class="frow"><span class="flab">Fryer button</span>${chip('Any',!S.btn,'data-f="btn" data-v=""')}${BTNS.map(b=>chip(b,S.btn===b,`data-f="btn" data-v="${b}"`)).join('')}</div>
+ <div class="frow"><span class="flab">Difficulty</span>${chip('Any',!S.lvl,'data-f="lvl" data-v=""')}${LEVELS.map(b=>chip(b,S.lvl===b,`data-f="lvl" data-v="${b}"`)).join('')}</div>
+ <div class="frow"><span class="flab">Type</span>${chip('Any',!S.tag,'data-f="tag" data-v=""')}${TAGS.map(b=>chip(b,S.tag===b,`data-f="tag" data-v="${b}"`)).join('')}</div>
+ </div></details>`;
+}
+function card(r,extra=''){
+ return `<a class="card" href="#${r.id}">
+  <div class="meta"><span>${esc(CHS[r.chapter]||r.chapter)}</span>${r.tags.filter(x=>TAGS.includes(x)).map(t=>`<span class="tag ${t==='Try something new'?'new':''}">${esc(t)}</span>`).join('')}${S.fav.has(r.id)?'<span aria-label="Favourite">★</span>':''}</div>
+  <h3>${esc(r.short)}</h3>
+  <div class="meta"><span class="time">${fmt(r.total)}</span><span>· ${r.prep} prep + ${fmt(r.cook)} cook</span></div>
+  ${extra}
+  <div class="btns">${r.appl!=='Air fryer'?`<span class="pbtn app">${esc(r.appl)}</span>`:''}${(r.appl==='Air fryer'?r.buttons:[]).map(b=>`<span class="pbtn">${esc(b)}</span>`).join('')}<span class="lvl l-${r.level}">${r.level}</span></div>
+ </a>`;
+}
+function results(list,title){
+ const any=S.q||S.ch||S.time!=='any'||S.btn||S.tag||S.lvl||S.app;
+ return `<div class="resbar"><strong>${esc(title||(list.length+' recipe'+(list.length===1?'':'s')))}</strong>${any?'<button class="linkbtn" data-act="clear">Clear search and filters</button>':''}</div>
+ ${list.length?`<div class="grid">${list.slice(0,S.limit).map(r=>card(r)).join('')}</div>${list.length>S.limit?`<div style="text-align:center;margin-top:18px"><button class="sec" data-act="more">Show more (${list.length-S.limit} left)</button></div>`:''}`:`<div class="empty">No recipes match that yet. Try fewer words, or clear a filter.</div>`}`;
+}
+function vBrowse(){return filterBar()+results(filtered())}
+function vPantry(){
+ const groups=[...new Set(ING.map(i=>i.g))];
+ const scored=filtered().filter(r=>r.req.length).map(r=>{const miss=r.req.filter(k=>!S.have.has(k));return{r,miss,hit:r.req.length-miss.length}}).filter(x=>S.have.size?x.hit>0:true)
+  .sort((a,b)=>a.miss.length-b.miss.length||b.hit-a.hit||a.r.total-b.r.total);
+ const ready=scored.filter(x=>!x.miss.length).length;
+ return `<p class="note">Tap what's in your fridge and cupboard. Salt, pepper, oil, sugar and dried spices are assumed. Recipes you can make right now come first. Your picks are remembered on this device.</p>
+ <div class="pantry">${groups.map(g=>`<div class="pgroup"><h3>${esc(g)}</h3><div class="frow">${ING.filter(i=>i.g===g).map(i=>chip(i.k,S.have.has(i.k),`data-have="${esc(i.k)}"`)).join('')}</div></div>`).join('')}</div>
+ <div class="resbar"><strong>${S.have.size?`${ready} you can make now · ${scored.length-ready} need a few things`:'Pick ingredients above to start'}</strong>${S.have.size?'<button class="linkbtn" data-act="clearhave">Clear my ingredients</button>':''}</div>
+ ${S.have.size?(scored.length?`<div class="grid">${scored.slice(0,60).map(x=>card(x.r,x.miss.length?`<span class="have miss">Missing: ${esc(x.miss.join(', '))}</span>`:'<span class="have ok">You have everything</span>')).join('')}</div>`:'<div class="empty">Nothing uses those yet. Add a few more ingredients.</div>'):''}`;
+}
+function vRandom(){
+ const pool=filtered().filter(r=>r.chapter!=='Sauces, dips and seasoning blends');
+ if(!S.pick||!pool.includes(S.pick))S.pick=pool[Math.floor(Math.random()*pool.length)]||null;
+ const r=S.pick;
+ return filterBar()+(r?`<div class="dice">
+  <div><button class="diebtn" data-act="roll" aria-label="Pick another random recipe"><svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="#1c1915"/><g fill="#ffc233"><circle cx="21" cy="21" r="5"/><circle cx="43" cy="21" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="21" cy="43" r="5"/><circle cx="43" cy="43" r="5"/></g></svg><span>Roll again</span></button></div>
+  <div><div class="meta"><span>${esc(CHS[r.chapter]||r.chapter)}</span><span class="time">${fmt(r.total)}</span></div><h2>${esc(r.short)}</h2><p>${esc(r.intro[0]||r.ing.slice(0,3).join(' · '))}</p>
+  <div class="actions" style="margin:0"><a class="big" href="#${r.id}" style="text-decoration:none;display:inline-grid;place-items:center">Let's make this</a></div></div>
+ </div><p class="note" style="margin-top:14px">Picks from ${pool.length} recipes. Use the filters to narrow it, for example "Dinner" and "30 min or less".</p>`:'<div class="empty">No recipes match these filters.</div>');
+}
+/* ---------- meal planner ---------- */
+const SLOTS=[['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner'],['snack','Snack']];
+const DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const P0={days:7,start:null,items:{},lock:{},opt:{meals:['breakfast','lunch','dinner'],maxTime:60,level:'Medium',air:true,sides:true,pantry:false,newish:true,leftovers:true}};
+let PLAN=Object.assign(JSON.parse(JSON.stringify(P0)),store.get('gf-plan',{}));PLAN.opt=Object.assign({},P0.opt,PLAN.opt||{});
+const savePlan=()=>store.set('gf-plan',PLAN);
+function dayLabel(i){const d=new Date(PLAN.start||Date.now());d.setDate(d.getDate()+i);return DAYN[d.getDay()]+' '+d.getDate()}
+function viewWith(r,sv,side){const o1=S.sv[r.id],o2=S.side[r.id];if(sv!=null)S.sv[r.id]=sv;else delete S.sv[r.id];if(side)S.side[r.id]=side;else delete S.side[r.id];const v=viewFull(r);if(o1===undefined)delete S.sv[r.id];else S.sv[r.id]=o1;if(o2===undefined)delete S.side[r.id];else S.side[r.id]=o2;return v}
+const PROT=r=>(r.name.toLowerCase().match(/chicken|wings|beef|steak|burger|pork|sausage|brat|hot dog|ham|bacon|turkey|fish|meatball|lamb|rib/)||['other'])[0];
+function pool(slot){
+ const o=PLAN.opt;let L=RECIPES.filter(r=>{
+  if(o.air&&r.appl!=='Air fryer'&&r.appl!=='Microwave'&&r.appl!=='Magic Bullet')return false;
+  if(slot!=='dinner'&&r.appl==='Pressure cooker')return false;
+  if(o.maxTime&&r.total>o.maxTime&&!(slot==='dinner'&&r.appl==='Pressure cooker'&&!o.air))return false;
+  if(o.level==='Easy'&&r.level!=='Easy')return false;if(o.level==='Medium'&&r.level==='Challenge')return false;
+  if(!o.newish&&r.tags.includes('Try something new'))return false;
+  return true});
+ const by={breakfast:r=>r.chapter==='Breakfast'&&!/seasoning|jam/i.test(r.name),
+  lunch:r=>['Lunch','Ready-made GF (frozen)'].includes(r.chapter)||(r.chapter==='Chinese takeout at home'&&r.total<=30),
+  dinner:r=>['Full DualZone meals','Dinner','Chinese takeout at home'].includes(r.chapter)&&!/seasoning/i.test(r.name),
+  snack:r=>['Snacks','Desserts','Drinks and smoothies'].includes(r.chapter)&&r.total<=40}[slot];
+ return L.filter(by);
+}
+function weight(r){let w=1;if(S.fav.has(r.id))w+=3;if(PLAN.opt.pantry&&S.have.size&&r.req.length){const miss=r.req.filter(k=>!S.have.has(k)).length;w+=miss===0?6:(miss===1?2:0)}if(r.appl==='Air fryer')w+=1;return w}
+function pickFrom(L,avoid){const C=L.filter(r=>!avoid(r));const A=C.length?C:L;if(!A.length)return null;let tot=A.reduce((s,r)=>s+weight(r),0),x=Math.random()*tot;for(const r of A){x-=weight(r);if(x<=0)return r}return A[A.length-1]}
+function fillSlot(d,slot,used){
+ const prev=PLAN.items[(d-1)+'-'+slot],prevP=prev&&!prev.left?PROT(RECIPES.find(x=>x.id===prev.id)||{name:''}):null;
+ const r=pickFrom(pool(slot),x=>used.has(x.id)||(slot==='dinner'&&prevP&&PROT(x)===prevP));
+ if(!r)return;used.add(r.id);
+ const it={id:r.id,sv:r.appl==='Pressure cooker'?r.base:(r.yield==='serves'?S.cfor:1)};
+ if(slot==='dinner'&&PLAN.opt.sides&&canSide(r)&&r.chapter!=='Full DualZone meals'){const L=sides();it.side=L[Math.floor(Math.random()*L.length)].id}
+ PLAN.items[d+'-'+slot]=it;
+ if(slot==='dinner'&&PLAN.opt.leftovers&&r.yield==='serves'&&(it.sv>S.cfor)&&d+1<PLAN.days&&!PLAN.lock[(d+1)+'-lunch'])PLAN.items[(d+1)+'-lunch']={id:r.id,left:true};
+}
+function generate(){
+ PLAN.start=new Date().setHours(0,0,0,0);
+ const used=new Set(Object.entries(PLAN.items).filter(([k])=>PLAN.lock[k]).map(([,v])=>v.id));
+ for(const k of Object.keys(PLAN.items))if(!PLAN.lock[k])delete PLAN.items[k];
+ for(let d=0;d<PLAN.days;d++)for(const [slot] of SLOTS){const k=d+'-'+slot;if(!PLAN.opt.meals.includes(slot)||PLAN.lock[k]||PLAN.items[k])continue;fillSlot(d,slot,used)}
+ savePlan();render();
+}
+function addPicker(r,v){
+ const days=Math.max(PLAN.days,7);
+ return `<div class="picker"><b>Add ${esc(r.short)}${v.side?' + '+esc(v.side.short):''} (${esc(v.yl.toLowerCase())}) to:</b>
+ <select id="pk-day">${Array.from({length:days},(_,i)=>`<option value="${i}">${dayLabel(i)}</option>`).join('')}</select>
+ <select id="pk-slot">${SLOTS.map(([k,l])=>`<option value="${k}" ${({Breakfast:'breakfast',Lunch:'lunch',Snacks:'snack',Desserts:'snack'}[r.chapter]||'dinner')===k?'selected':''}>${l}</option>`).join('')}</select>
+ <button class="big" data-act="pkadd" style="min-height:44px;font-size:16px;padding:8px 16px">Add</button><button class="linkbtn" data-act="pkcancel">Cancel</button></div>`;
+}
+function planShopping(){
+ const groups=[];
+ for(let d=0;d<PLAN.days;d++)for(const [slot,lab] of SLOTS){const it=PLAN.items[d+'-'+slot];if(!it||it.left)continue;const r=RECIPES.find(x=>x.id===it.id);if(!r)continue;const v=viewWith(r,it.sv,it.side);
+  groups.push({title:`${dayLabel(d)} ${lab}: ${r.short}${v.side?' + '+v.side.short:''}`,ing:[...v.ing,...(v.sideIng||[])]})}
+ return groups;
+}
+function vPlan(){
+ const o=PLAN.opt;const chk=(k,l)=>`<label class="ck"><input type="checkbox" data-opt="${k}" ${o[k]?'checked':''}> ${l}</label>`;
+ const filled=Object.keys(PLAN.items).filter(k=>+k.split('-')[0]<PLAN.days).length;
+ const cell=(d,slot)=>{const k=d+'-'+slot,it=PLAN.items[k],lk=PLAN.lock[k];
+  if(!it)return `<div class="slot empty-slot"><button class="linkbtn" data-pfill="${k}">+ Pick for me</button></div>`;
+  const r=RECIPES.find(x=>x.id===it.id);if(!r)return '<div class="slot"></div>';
+  const sd=it.side&&RECIPES.find(x=>x.id===it.side);
+  return `<div class="slot ${lk?'locked':''}"><a href="#${r.id}" data-popen="${k}"><b>${it.left?'Leftovers: ':''}${esc(r.short)}</b>${sd?`<span> + ${esc(sd.short)}</span>`:''}</a>
+   <small>${it.left?'Reheat: Air Fry 350°F 5 min or microwave':`${fmt(r.total)} · ${esc(r.appl)}`}</small>
+   <div class="sbtn"><button data-pshuf="${k}" title="Swap for another" aria-label="Swap">↻</button><button data-plock="${k}" aria-pressed="${!!lk}" title="Lock">${lk?'Locked':'Lock'}</button><button data-pdel="${k}" aria-label="Remove">✕</button></div></div>`};
+ const G=planShopping();
+ return `<div class="gen">
+  <div class="genrow"><span class="flab">Days</span>${[3,5,7].map(n=>chip(n+' days',PLAN.days===n,`data-pdays="${n}"`)).join('')}</div>
+  <div class="genrow"><span class="flab">Meals</span>${SLOTS.map(([k,l])=>chip(l,o.meals.includes(k),`data-pmeal="${k}"`)).join('')}</div>
+  <div class="genrow"><span class="flab">Max time</span>${[[30,'30 min'],[45,'45 min'],[60,'1 hour'],[0,'Any']].map(([v,l])=>chip(l,o.maxTime===v,`data-ptime="${v}"`)).join('')}</div>
+  <div class="genrow"><span class="flab">Difficulty</span>${[['Easy','Easy only'],['Medium','Up to Medium'],['Any','Anything']].map(([v,l])=>chip(l,o.level===v,`data-plevel="${v}"`)).join('')}</div>
+  <div class="genrow">${chk('air','Air fryer meals only (plus quick microwave/Magic Bullet)')}${chk('sides','Add a side to dinners')}${chk('leftovers','Turn big dinners into next-day lunch')}${chk('newish','Include "Try something new"')}${chk('pantry','Favour what I have'+(S.have.size?'':' (set it in What I have)'))}</div>
+  <div class="genrow"><button class="big" data-act="pgen">${filled?'Regenerate unlocked meals':'Generate my meal plan'}</button>${filled?'<button class="sec" data-act="pclear">Clear plan</button>':''}</div>
+  <p class="note" style="margin:0">Favourites show up more often. Lock any meal you want to keep, then regenerate the rest. Your plan is saved on this device.</p>
+ </div>
+ <div class="scroll"><div class="week" style="grid-template-columns:5.5em repeat(${PLAN.days},minmax(150px,1fr))">
+  <div></div>${Array.from({length:PLAN.days},(_,d)=>`<div class="dh">${dayLabel(d)}</div>`).join('')}
+  ${SLOTS.filter(([k])=>o.meals.includes(k)||Array.from({length:PLAN.days},(_,d)=>PLAN.items[d+'-'+k]).some(Boolean)).map(([k,l])=>`<div class="sh">${l}</div>${Array.from({length:PLAN.days},(_,d)=>cell(d,k)).join('')}`).join('')}
+ </div></div>
+ <h3 style="margin:26px 0 6px;font-size:24px">Shopping list for this plan</h3>
+ ${G.length?`<p class="note">Grouped by meal so you know what each item is for. Check off what you already have.</p><div class="actions" style="margin-top:0"><button class="sec" data-act="pcopy">Copy the whole list</button></div>
+ <div class="shop">${G.map((g,gi)=>`<div class="box"><h3 style="font-size:17px">${esc(g.title)}</h3><ul class="check">${g.ing.map((x,i)=>`<li><label><input type="checkbox" id="sh-${gi}-${i}"><span>${esc(x)}</span></label></li>`).join('')}</ul></div>`).join('')}</div>`:'<div class="empty">Generate a plan or add recipes to see your shopping list.</div>'}`;
+}
+function vFav(){const l=RECIPES.filter(r=>S.fav.has(r.id));return l.length?results(l,`${l.length} favourite${l.length===1?'':'s'}`):'<div class="empty">Tap the ☆ on any recipe to save it here.</div>'}
+function vBasics(){const n=$('#basics-tpl').content.cloneNode(true);n.querySelector('#gloss').innerHTML=GLOSS.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');const d=document.createElement('div');d.append(n);return d.innerHTML}
+
+const FACT=[.5,1,1.5,2,3,4];
+const PCMAX=r=>Math.ceil(r.base*1.5);
+function target(r){
+ if(r.appl==='Pressure cooker'){const v=S.sv[r.id]??r.base;return r.yield==='serves'?Math.max(r.base,Math.min(PCMAX(r),v)):r.base*Math.max(1,Math.min(1.5,S.sv[r.id]??1))}
+ return r.yield==='serves'?(S.sv[r.id]??S.cfor):r.base*(S.sv[r.id]??1)}
+function view(r){
+ const tg=target(r),p=plan(r,tg);
+ const cookStep=s=>/(Air Fry|Max Crisp|Roast|Bake|Dehydrate|Reheat)\b[^.]*\d+\s*(minutes|min|hours)/.test(s);
+ let steps=r.steps.map(s=>adaptStep(scale(s,p.f,'step'),p));
+ const yl=r.yield==='serves'?`Serves ${tg}`:(r.yield==='batch'?`${nice(tg)} batch${tg>1?'es':''}`:`Makes ${nice(tg)}`);
+ return {tg,p,yl,ing:r.ing.map(i=>scale(i,p.f,'ing')),steps,notes:r.notes.map(n=>scale(n,p.f,'step')),
+  spec:r.spec.replace(/(Serves|Makes) \d+/,yl),prep:Math.round(r.prep*(p.f>1?1+.35*(p.f-1):1)),cook:r.cook*p.rounds,tools:r.tools};
+}
+function viewFull(r){const v=view(r);return S.side[r.id]?combine(r,v):v}
+const SETRE=/(Air Fry|Max Crisp|Roast|Bake|Dehydrate|Reheat)\b[^.;\d]*?(?:(\d{3})°F[^.;\d]*?)?(\d+)(?:–\d+)?\s*(minutes|min)\b/;
+function setting(steps){for(let i=0;i<steps.length;i++){const m=steps[i].match(SETRE);if(m&&(m[2]||m[1]==='Max Crisp'))return {i,btn:m[1],temp:m[2]||'450',mins:+m[3],m:m[0]}}return null}
+const sideOK=r=>!r.steps.some(s=>/SYNC/.test(s))&&r.buttons[0]!=='No cooking'&&r.buttons[0]!=='Microwave';
+let SIDES=null;
+function sides(){if(!SIDES)SIDES=RECIPES.filter(x=>x.appl==='Air fryer'&&sideOK(x)&&setting(x.steps)&&(x.chapter==='Sides and veggies'||/fries|wedges|tots|potato chips|onion rings|garlic bread/i.test(x.name))&&x.chapter!=='Full DualZone meals');return SIDES}
+const canSide=r=>r.appl==='Air fryer'&&!['Sides and veggies','Sauces, dips and seasoning blends','Full DualZone meals','Desserts'].includes(r.chapter)&&sideOK(r)&&setting(r.steps)&&!/ with /.test(r.name);
+const nonSetting=(s,m)=>s.replace(m,'').replace(/^[\s.,:;]+/,'').replace(/^(Air Fry|Roast|Bake)\s*/,'').trim();
+function combine(r,v){
+ const sd=RECIPES.find(x=>x.id===S.side[r.id]);if(!sd)return v;
+ const f=v.tg/(sd.yield==='serves'?sd.base:sd.base);const sp={...plan(sd,v.tg),one:true};sp.f=sd.yield==='serves'?v.tg/sd.base:1;
+ const sSteps=sd.steps.map(s=>adaptStep(scale(s,sp.f,'step'),sp));const sIng=sd.ing.map(i=>scale(i,sp.f,'ing'));
+ const ms=setting(v.steps),ss=setting(sSteps);
+ const fitsOne=!r.both||v.p.one;const sn=sd.short.toLowerCase();
+ let steps;
+ const label=(st)=>st.btn==='Max Crisp'?`Max Crisp, ${st.mins} minutes`:`${st.btn} at ${st.temp}°F for ${st.mins} minutes`;
+ if(fitsOne&&ms&&ss&&v.p.rounds===1){
+  const hw=s=>{const m=s.match(/\b(flip|shak|turn|stir|roll|brush)[a-z]*\b[^.;]*/i);return m?m[0].toLowerCase().replace(/^flipping/,'flip').replace(/^shaking/,'shake').replace(/^turning/,'turn').replace(/^stirring/,'stir').replace(/\s+$/,''):''};
+  const half=[];const a=hw(v.steps[ms.i]),b=hw(sSteps[ss.i]);
+  steps=[...sSteps.slice(0,ss.i).map(s=>'Side: '+s),...v.steps.slice(0,ms.i).map(s=>'Main: '+s),
+   `Main in basket 1, ${sn} in basket 2. Basket 1: ${label(ms)}. Basket 2: ${label(ss)}. Press SYNC, then Start.`];
+  if(a)half.push('main in basket 1: '+a);if(b)half.push('side in basket 2: '+b);
+  if(half.length)steps.push('At the halfway beep, pull each basket out: '+half.join('; ')+'.');
+  steps=steps.concat(v.steps.slice(ms.i+1).map(s=>'Main: '+s),sSteps.slice(ss.i+1).map(s=>'Side: '+s));
+  steps.push('If the main has extra cooking after the beep, leave the side in its closed basket to stay warm. Then plate it all up.');
+ }else{
+  steps=[`Cook the ${sn} first, then the main (the main needs both baskets at this size).`,...sSteps.map(s=>'Side: '+s),'Keep the side warm under foil.',...v.steps.map(s=>'Main: '+s)];
+ }
+ return {...v,steps,sideIng:sIng,side:sd,cook:Math.max(v.cook,sd.cook),prep:v.prep+Math.round(sd.prep*(sp.f>1?1+.35*(sp.f-1):1)),tools:[...new Set([...r.tools,...sd.tools])],sync:fitsOne&&v.p.rounds===1};
+}
+function sideControl(r,v){
+ if(!canSide(r))return '';
+ const cur=S.side[r.id]||'';const L=sides();
+ const groups=[['Potatoes and fries',x=>/potato|fries|tots|wedges|chips|hash/i.test(x.name)],['Veggies',x=>x.chapter==='Sides and veggies'&&!/potato|fries|tots|wedges|bread|biscuit|cornbread|knots|stuffing/i.test(x.name)],['Breads and more',x=>/bread|biscuit|cornbread|knots|stuffing|onion rings|pickle/i.test(x.name)&&!/potato/i.test(x.name)]];
+ return `<div class="sidebox"><label for="addside"><b>Add a side</b> <small>cooks in the other basket and finishes at the same time</small></label>
+ <select id="addside" data-sidefor="${r.id}"><option value="">No side</option>${groups.map(([g,fn])=>`<optgroup label="${g}">${L.filter(fn).map(x=>`<option value="${x.id}" ${x.id===cur?'selected':''}>${esc(x.short)}</option>`).join('')}</optgroup>`).join('')}</select>
+ ${cur?`<button class="linkbtn" data-act="randside">Pick one for me</button>`:`<button class="linkbtn" data-act="randside">Surprise me with a side</button>`}</div>`;
+}
+function ovenAlt(r,v){
+ if(r.appl!=='Air fryer'||v.side)return '';
+ const st=setting(v.steps);if(!st||st.btn==='Dehydrate')return '';
+ const t=Math.min(450,Math.round(((+st.temp||425)+25)/25)*25),m=Math.round(st.mins*1.3);
+ return `<details class="alt"><summary>No air fryer handy? Make it in the oven</summary><p>Heat the oven to <b>${t}°F</b>. Spread everything on a parchment-lined baking sheet with space between pieces (crowding = soggy). Bake about <b>${m} minutes</b> instead of ${st.mins}, flipping or stirring halfway. Use the same doneness checks (meat thermometer, golden edges). It takes longer and won't be quite as crispy, but it works.</p></details>`;
+}
+function svControl(r,v){
+ if(r.yield==='serves')return `<div class="sv"><span>Servings</span><button data-act="sv-" aria-label="Fewer servings">−</button><b>${v.tg}</b><button data-act="sv+" aria-label="More servings">+</button><small>${r.appl==='Pressure cooker'?`Pressure cookers need a minimum amount of liquid, so this makes at least ${r.base} servings (up to ${PCMAX(r)}). Leftovers keep 4 days in the fridge or freeze for months.`:`Written for ${r.base}. Amounts and steps update.`}</small></div>`;
+ const cur=S.sv[r.id]??1;
+ return `<div class="sv"><span>${r.yield==='batch'?'Batch size':'Make'}</span>${FACT.map(f=>`<button class="chip" aria-pressed="${f===cur}" data-fact="${f}">${r.yield==='batch'?(f===1?'1 batch':nice(f)+'×'):nice(r.base*f)}</button>`).join('')}</div>`;
+}
+function detail(r){
+ const v=viewFull(r);
+ const spec=v.spec?`<div class="spec">${esc(v.spec)}</div>`:'';
+ const banner=v.p.rounds>1?`<div class="warn"><b>Cook in ${v.p.rounds} rounds.</b> This is more food than the baskets hold at once. Prep everything, then cook it in ${v.p.rounds} rounds with the same time and temperature each round. Keep finished food warm under foil.</div>`:(v.p.one&&!v.side?`<div class="warn ok"><b>Small batch:</b> it all fits in one basket, so you can leave basket 2 empty and skip MATCH.</div>`:'');
+ return `<button class="back" data-act="back">← All recipes</button>
+ <div class="dhead"><div><div class="meta"><span>${esc(r.chapter)}</span>${r.tags.filter(x=>TAGS.includes(x)).map(t=>`<span class="tag ${t==='Try something new'?'new':''}">${esc(t)}</span>`).join('')}</div><h2>${esc(r.short)}${v.side?` <span class="plus">+ ${esc(v.side.short)}</span>`:''}</h2>${r.intro.length?`<p class="intro">${esc(r.intro.join(' '))}</p>`:''}</div>
+ <button class="star" aria-pressed="${S.fav.has(r.id)}" aria-label="Save to favourites" data-act="fav">${S.fav.has(r.id)?'★':'☆'}</button></div>
+ ${svControl(r,v)}${sideControl(r,v)}
+ <div class="panel"><div class="${r.buttons.length>1?'wide':''}"><small>${r.appl==='Air fryer'?'Air fryer button':'Cook with'}</small><b>${esc(r.appl==='Air fryer'?r.buttons.join(' + '):r.appl)}</b></div><div><small>Difficulty</small><b>${r.level}</b></div><div><small>Prep</small><b>${v.prep} min</b></div><div><small>Cook${v.p.rounds>1?` (${v.p.rounds} rounds)`:''}</small><b>${fmt(v.cook)}</b></div><div><small>Total</small><b>${fmt(v.prep+v.cook)}</b></div>${spec}</div>
+ ${banner}
+ <div class="actions"><button class="big" data-act="cook">Start cooking, step by step</button><button class="sec" data-act="addplan">Add to meal plan</button><button class="sec" data-act="copy">Copy shopping list</button></div>
+ ${S.adding===r.id?addPicker(r,v):''}
+ <div class="cols">
+  <div>
+   ${v.tools.length?`<div class="box"><h3>Get out first</h3><div class="tools">${v.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`:''}
+   <h3>Ingredients</h3><p class="note" style="margin-bottom:4px">Tick each one off as you set it on the counter.</p>
+   <ul class="check">${v.ing.map((x,i)=>`<li><label><input type="checkbox" id="i-${r.id}-${i}"><span>${esc(x)}</span></label></li>`).join('')}</ul>
+   ${v.sideIng?`<h3 style="margin-top:18px">For the side: ${esc(v.side.short)}</h3><ul class="check">${v.sideIng.map((x,i)=>`<li><label><input type="checkbox" id="s-${r.id}-${i}"><span>${esc(x)}</span></label></li>`).join('')}</ul>`:''}
+   ${ovenAlt(r,v)}
+   ${r.source?`<p class="note" style="margin-top:16px">Original recipe: <a href="${esc(r.source.url)}" target="_blank" rel="noopener">${esc(r.source.name)}</a></p>`:''}
+  </div>
+  <div>
+   <h3>Steps</h3>
+   <ol class="steps">${v.steps.map(s=>`<li><div>${withTerms(s).replace(/^(Main|Side):/,'<b class="who">$1</b>')}${(r.appl==='Air fryer'||/Air Fry at/.test(s))?setIt(s):''}</div></li>`).join('')}</ol>
+   ${v.notes.length?`<div class="notes">${v.notes.map(n=>`<p>${withTerms(n)}</p>`).join('')}</div>`:''}
+   <p class="note" style="margin-top:14px">Every label, every time: check sausages, sauces, seasonings and anything breaded say gluten-free.</p>
+  </div>
+ </div>`;
+}
+
+function render(){
+ const id=location.hash.slice(1);const r=RECIPES.find(x=>x.id===id);
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(!r&&t.dataset.v===S.view)));
+ const m=$('#main');
+ if(r){const same=m.dataset.id===r.id;m.dataset.id=r.id;m.innerHTML=detail(r);document.title=r.short+' · Gluten Free Cooking For Idiots';if(!same)window.scrollTo(0,0);return}
+ m.dataset.id='';
+ document.title='Gluten Free Cooking For Idiots';
+ m.innerHTML={browse:vBrowse,pantry:vPantry,random:vRandom,fav:vFav,plan:vPlan,basics:vBasics}[S.view]();
+}
+
+function setIt(s){
+ const out=[];
+ for(const m of s.matchAll(/(Air Fry|Max Crisp|Roast|Bake|Reheat|Dehydrate)\b[^.;\d]*?(?:(\d{3})°F[^.;\d]*?)?(\d+(?:\.\d+)?)(?:–\d+)?\s*(minutes|min|hours?)\b/g)){
+  const temp=m[2]||(m[1]==='Max Crisp'?'450':'');if(!temp)continue;
+  const b=(s.slice(Math.max(0,m.index-12),m.index).match(/Basket (\d)/i)||[])[1];
+  out.push(`<div class="setit" aria-label="How to set it"><span>${b?'Basket '+b+':':'Set it:'}</span><span class="pbtn">${m[1]}</span><span class="arrow">→</span><span class="pbtn lit">${temp}°F</span><span class="arrow">→</span><span class="pbtn lit">${m[3]} ${/h/.test(m[4])?'hr':'min'}</span>${b?'':'<span class="arrow">→</span><span class="pbtn">Start</span>'}</div>`);
+ }
+ if(out.length>1&&/SYNC/.test(s))out.push('<div class="setit"><span>Then:</span><span class="pbtn">SYNC</span><span class="arrow">→</span><span class="pbtn">Start</span></div>');
+ return out.join('');
+}
+/* cook mode */
+let C=null,tick=null;
+function parseTimer(s){const h=s.match(/(\d+(?:\.\d+)?)\s*(?:–\d+\s*)?hours?/i);if(h)return Math.round(h[1]*3600);const m=s.match(/(\d+)\s*(?:–\s*\d+\s*)?(?:more\s+)?(?:minutes?|min)\b/i);if(m)return +m[1]*60;const sec=s.match(/(\d+)\s*(?:–\d+\s*)?seconds/i);return sec?+sec[1]:0}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}}
+const mmss=s=>s>=3600?`${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`:`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function openCook(r){
+ const v=viewFull(r);const list=[];
+ if(v.tools.length)list.push({t:'Get out: '+v.tools.join(', ')+'.'});
+ list.push({t:`Set out the ingredients (${v.yl.toLowerCase()}): `+v.ing.join('; ')+'.',small:true});
+ if(v.sideIng)list.push({t:`For the side (${v.side.short}): `+v.sideIng.join('; ')+'.',small:true});
+ if(v.p.rounds>1)list.push({t:`You're cooking ${v.p.rounds} rounds. Do all the prep first. Then fill the baskets in one layer, cook, and repeat until everything is cooked. Same time and temperature each round.`});
+ if(v.p.one&&!v.side)list.push({t:'Small batch: everything fits in one basket. Leave basket 2 empty.'});
+ v.steps.forEach(s=>list.push({t:s,timer:parseTimer(s)}));
+ list.push({t:r.tools.includes('Meat thermometer')?'Check the safe temperature with your thermometer before eating. Then enjoy!':'Done. Enjoy!',end:true});
+ C={r,list,i:0,left:0,run:false};
+ $('#cname').textContent=r.short+(v.side?' + '+v.side.short:'');$('#cook').hidden=false;document.body.style.overflow='hidden';drawCook();$('#cnext').focus();
+}
+function drawCook(){
+ clearInterval(tick);tick=null;C.run=false;
+ const st=C.list[C.i];C.left=st.timer||0;
+ $('#cbody').innerHTML=`<div class="cstep">Step ${C.i+1} of ${C.list.length}</div><div class="prog"><i style="width:${(C.i+1)/C.list.length*100}%"></i></div>
+ <div class="ctext" style="${st.small?'font-size:clamp(19px,2.6vw,26px)':''}">${withTerms(st.t)}</div>${st.small||st.end?'':setIt(st.t)}
+ ${st.timer?`<div class="timer"><span class="lcd" id="lcd">${mmss(C.left)}</span><button class="go" id="tgo">Start timer</button><button id="treset">Reset</button><span style="color:#bdb6a8;font-size:15px">This timer is a helper. The air fryer runs its own timer too.</span></div>`:''}`;
+ $('#cprev').disabled=C.i===0;$('#cnext').textContent=C.i===C.list.length-1?'Finish':'Next step';
+}
+function tGo(){
+ if(C.run){clearInterval(tick);C.run=false;$('#tgo').textContent='Resume';return}
+ if(C.left<=0)C.left=C.list[C.i].timer;C.run=true;$('#tgo').textContent='Pause';$('#lcd').classList.remove('done');
+ tick=setInterval(()=>{C.left--;const l=$('#lcd');if(!l){clearInterval(tick);return}l.textContent=mmss(Math.max(0,C.left));if(C.left<=0){clearInterval(tick);C.run=false;l.textContent='Done!';l.classList.add('done');$('#tgo').textContent='Start again';beep()}},1000);
+}
+function closeCook(){clearInterval(tick);$('#cook').hidden=true;document.body.style.overflow='';C=null}
+
+/* events */
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('fwrap'))S.fopen=e.target.open},true);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');hidePop();
+ if(!t)return;
+ if(t.classList.contains('term')){e.preventDefault();showPop(t);return}
+ if(t.classList.contains('tab')){S.view=t.dataset.v;if(location.hash)history.pushState('',document.title,location.pathname+location.search);render();return}
+ if(t.dataset.f){S.limit=48;const f=t.dataset.f,v=t.dataset.v;S[f]=f==='time'?(v==='any'?'any':+v):(v||null);if(S.view==='random')S.pick=null;render();return}
+ const ds=t.dataset;
+ if(ds.pdays){PLAN.days=+ds.pdays;savePlan();render();return}
+ if(ds.pmeal){const m=PLAN.opt.meals,i=m.indexOf(ds.pmeal);i<0?m.push(ds.pmeal):m.splice(i,1);savePlan();render();return}
+ if(ds.ptime!==undefined){PLAN.opt.maxTime=+ds.ptime;savePlan();render();return}
+ if(ds.plevel){PLAN.opt.level=ds.plevel;savePlan();render();return}
+ if(ds.pfill||ds.pshuf){const k=ds.pfill||ds.pshuf,[d,sl]=k.split('-');const used=new Set(Object.values(PLAN.items).map(v=>v.id));delete PLAN.items[k];fillSlot(+d,sl,used);if(!PLAN.start)PLAN.start=new Date().setHours(0,0,0,0);savePlan();render();return}
+ if(ds.plock){PLAN.lock[ds.plock]=!PLAN.lock[ds.plock];savePlan();render();return}
+ if(ds.pdel){delete PLAN.items[ds.pdel];delete PLAN.lock[ds.pdel];savePlan();render();return}
+ if(ds.popen){const it=PLAN.items[ds.popen];if(it){if(it.sv!=null)S.sv[it.id]=it.sv;if(it.side)S.side[it.id]=it.side;else delete S.side[it.id]}}
+ if(t.dataset.fact){const r=RECIPES.find(x=>x.id===location.hash.slice(1));if(r){S.sv[r.id]=+t.dataset.fact;render()}return}
+ if(t.dataset.have!==undefined){const k=t.dataset.have;S.have.has(k)?S.have.delete(k):S.have.add(k);store.set('gf-have',[...S.have]);render();return}
+ const a=t.dataset.act;if(!a)return;
+ const r=RECIPES.find(x=>x.id===location.hash.slice(1));
+ if((a==='sv-'||a==='sv+')&&r){const c=target(r);const lo=r.appl==='Pressure cooker'?r.base:1,hi=r.appl==='Pressure cooker'?PCMAX(r):16;S.sv[r.id]=Math.max(lo,Math.min(hi,c+(a==='sv+'?1:-1)));render();return}
+ if(a==='randside'&&r){const L=sides();S.side[r.id]=L[Math.floor(Math.random()*L.length)].id;render();return}
+ if(a==='addplan'&&r){S.adding=S.adding===r.id?null:r.id;render();return}
+ if(a==='pkcancel'){S.adding=null;render();return}
+ if(a==='pkadd'&&r){const d=+$('#pk-day').value,sl=$('#pk-slot').value;const tg=target(r);PLAN.items[d+'-'+sl]={id:r.id,sv:r.yield==='serves'?tg:(S.sv[r.id]??1),side:S.side[r.id]};if(d+1>PLAN.days)PLAN.days=7;if(!PLAN.start)PLAN.start=new Date().setHours(0,0,0,0);if(!PLAN.opt.meals.includes(sl))PLAN.opt.meals.push(sl);savePlan();S.adding=null;render();const b=document.querySelector('[data-act="addplan"]');if(b){b.textContent='Added ✓ (see Meal plan tab)'}return}
+ if(a==='pgen'){generate();return}
+ if(a==='pclear'){PLAN.items={};PLAN.lock={};savePlan();render();return}
+ if(a==='pcopy'){const txt=planShopping().map(g=>g.title+'\n'+g.ing.map(x=>'- '+x).join('\n')).join('\n\n');navigator.clipboard?.writeText(txt).then(()=>{t.textContent='Copied!'},()=>{t.textContent='Copy not allowed here'});return}
+ if(a==='more'){S.limit+=96;render();return}
+ if(a==='clear'){S.lvl=null;S.app=null;S.q='';$('#q').value='';S.ch=null;S.time='any';S.btn=null;S.tag=null;render()}
+ if(a==='clearhave'){S.have.clear();store.set('gf-have',[]);render()}
+ if(a==='roll'){S.pick=null;t.classList.add('spin');setTimeout(render,250)}
+ if(a==='back'){history.length>1?history.back():(location.hash='')}
+ if(a==='fav'&&r){S.fav.has(r.id)?S.fav.delete(r.id):S.fav.add(r.id);store.set('gf-fav',[...S.fav]);render()}
+ if(a==='cook'&&r)openCook(r);
+ if(a==='copy'&&r){const v=viewFull(r);const txt=r.short+' ('+v.yl+')\n'+v.ing.map(x=>'- '+x).join('\n')+(v.sideIng?'\n'+v.side.short+'\n'+v.sideIng.map(x=>'- '+x).join('\n'):'');navigator.clipboard?.writeText(txt).then(()=>{t.textContent='Copied!';setTimeout(()=>t.textContent='Copy shopping list',1600)},()=>{t.textContent='Copy not allowed here'})}
+});
+$('#cook').addEventListener('click',e=>{const id=e.target.id;if(id==='tgo')tGo();if(id==='treset'){clearInterval(tick);C.run=false;C.left=C.list[C.i].timer;$('#lcd').textContent=mmss(C.left);$('#lcd').classList.remove('done');$('#tgo').textContent='Start timer'}});
+$('#cnext').onclick=()=>{if(C.i<C.list.length-1){C.i++;drawCook()}else closeCook()};
+$('#cprev').onclick=()=>{if(C.i>0){C.i--;drawCook()}};
+$('#cclose').onclick=closeCook;
+document.addEventListener('keydown',e=>{if(!C)return;if(e.key==='Escape')closeCook();if(e.key==='ArrowRight')$('#cnext').click();if(e.key==='ArrowLeft')$('#cprev').click()});
+const setFor=n=>{S.cfor=Math.max(1,Math.min(16,n));store.set('gf-for',S.cfor);$('#cfv').textContent=S.cfor+(S.cfor===1?' person':' people');S.sv={};render()};
+$('#cfminus').onclick=()=>setFor(S.cfor-1);$('#cfplus').onclick=()=>setFor(S.cfor+1);$('#cfv').textContent=S.cfor+(S.cfor===1?' person':' people');
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();if(location.hash){history.pushState('',document.title,location.pathname+location.search)}if(S.view==='basics'||S.view==='fav')S.view='browse';render()},120)});
+window.addEventListener('hashchange',render);
+document.addEventListener('change',e=>{const po=e.target.dataset&&e.target.dataset.opt;if(po){PLAN.opt[po]=e.target.checked;savePlan();return}const s=e.target.closest('#addside');if(s){S.side[s.dataset.sidefor]=s.value||undefined;if(!s.value)delete S.side[s.dataset.sidefor];render()}});
+
+/* glossary popover */
+let pop=null;
+function showPop(b){const g=gFind(b.dataset.term);if(!g)return;pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','tooltip');pop.innerHTML=`<b>${esc(g[0])}</b><br>${esc(g[1])}`;document.body.append(pop);const r=b.getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';const below=r.bottom+8;pop.style.top=(below+pop.offsetHeight>innerHeight?r.top-pop.offsetHeight-8:below)+'px'}
+function hidePop(){if(pop){pop.remove();pop=null}}
+window.addEventListener('scroll',hidePop,{passive:true});
+
+$('#count').textContent=RECIPES.length+' recipes';
+render();
+})();
+</script>
+</body>
+</html>
